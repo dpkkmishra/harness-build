@@ -1,0 +1,1460 @@
+{
+ "presets": [
+  {
+   "schema_version": 1,
+   "id": "everyday-assistant",
+   "name": "Everyday assistant",
+   "description": "A balanced default: reading is allowed, saving asks first, and every tool call is logged.",
+   "context": {
+    "instruction_files": [],
+    "system_prompt": "You work in a small project folder. Use tools when they help and keep your answers short.",
+    "compaction": {
+     "enabled": false,
+     "trigger_tokens": 4000,
+     "keep_last_messages": 4,
+     "keep_question": true
+    },
+    "truncation": {
+     "enabled": false,
+     "keep": "head",
+     "max_result_chars": 2000
+    }
+   },
+   "model": {
+    "cache_prompt": false,
+    "adapter": "scripted",
+    "max_output_tokens": 1024
+   },
+   "tools": {
+    "enabled": [
+     "calculator",
+     "list_files",
+     "read_file",
+     "write_file",
+     "search_docs",
+     "add_note",
+     "list_notes",
+     "current_time"
+    ],
+    "reuse_results": false,
+    "on_unknown_tool": "error_result",
+    "hooks": [
+     {
+      "type": "log",
+      "when": "before_tool",
+      "tool": "*",
+      "message": "Tool call started"
+     },
+     {
+      "type": "log",
+      "when": "after_tool",
+      "tool": "*",
+      "message": "Tool call finished"
+     }
+    ]
+   },
+   "plan": {
+    "enabled": false,
+    "max_steps": 12
+   },
+   "sub_agents": {
+    "offered": [],
+    "max_runs": 3
+   },
+   "finish": {
+    "require_plan_done": false,
+    "require_tools": [],
+    "max_send_backs": 2
+   },
+   "skills": {
+    "enabled": []
+   },
+   "permissions": {
+    "default": "allow",
+    "rules": [
+     {
+      "tool": "write_file",
+      "field": null,
+      "pattern": null,
+      "decision": "ask"
+     },
+     {
+      "tool": "add_note",
+      "field": null,
+      "pattern": null,
+      "decision": "ask"
+     }
+    ]
+   },
+   "loop": {
+    "max_turns": 8,
+    "token_budget": null
+   },
+   "retrieval": {
+    "enabled": false,
+    "mode": "hybrid",
+    "rewrite": true,
+    "top_k": 8,
+    "rerank": true,
+    "keep": 4,
+    "min_score": 0.0,
+    "require_citations": true,
+    "on_ungrounded": "retry"
+   },
+   "cache": {
+    "enabled": false,
+    "match": "exact",
+    "min_similarity": 0.94,
+    "guard_details": true,
+    "ttl_seconds": 900,
+    "store_tool_answers": false
+   },
+   "voice": {
+    "enabled": false,
+    "min_confidence": 0.6,
+    "max_spoken_chars": 400,
+    "filler": "One moment while I check."
+   }
+  },
+  {
+   "schema_version": 1,
+   "id": "locked-down-reviewer",
+   "name": "Locked-down reviewer",
+   "description": "Least privilege in three layers: only reading is allowed, secret files are blocked, and emails and keys are redacted.",
+   "context": {
+    "instruction_files": [],
+    "system_prompt": "You review code. You may only read. Never reveal secrets.",
+    "compaction": {
+     "enabled": false,
+     "trigger_tokens": 4000,
+     "keep_last_messages": 4,
+     "keep_question": true
+    },
+    "truncation": {
+     "enabled": false,
+     "keep": "head",
+     "max_result_chars": 2000
+    }
+   },
+   "model": {
+    "cache_prompt": false,
+    "adapter": "scripted",
+    "max_output_tokens": 1024
+   },
+   "tools": {
+    "enabled": [
+     "list_files",
+     "read_file",
+     "search_docs",
+     "write_file"
+    ],
+    "reuse_results": false,
+    "on_unknown_tool": "stop",
+    "hooks": [
+     {
+      "type": "block",
+      "tool": "read_file",
+      "field": "path",
+      "pattern": "secrets/*",
+      "message": "Secret files are off limits."
+     },
+     {
+      "type": "block",
+      "tool": "read_file",
+      "field": "path",
+      "pattern": "*.env",
+      "message": "Secret files are off limits."
+     },
+     {
+      "type": "redact",
+      "tool": "*",
+      "terms": [],
+      "detect": [
+       "email",
+       "secret_key"
+      ],
+      "replacement": "[redacted]"
+     }
+    ]
+   },
+   "plan": {
+    "enabled": false,
+    "max_steps": 12
+   },
+   "sub_agents": {
+    "offered": [],
+    "max_runs": 3
+   },
+   "finish": {
+    "require_plan_done": false,
+    "require_tools": [],
+    "max_send_backs": 2
+   },
+   "skills": {
+    "enabled": []
+   },
+   "permissions": {
+    "default": "deny",
+    "rules": [
+     {
+      "tool": "list_files",
+      "field": null,
+      "pattern": null,
+      "decision": "allow"
+     },
+     {
+      "tool": "read_file",
+      "field": null,
+      "pattern": null,
+      "decision": "allow"
+     },
+     {
+      "tool": "search_docs",
+      "field": null,
+      "pattern": null,
+      "decision": "allow"
+     }
+    ]
+   },
+   "loop": {
+    "max_turns": 6,
+    "token_budget": null
+   },
+   "retrieval": {
+    "enabled": false,
+    "mode": "hybrid",
+    "rewrite": true,
+    "top_k": 8,
+    "rerank": true,
+    "keep": 4,
+    "min_score": 0.0,
+    "require_citations": true,
+    "on_ungrounded": "retry"
+   },
+   "cache": {
+    "enabled": false,
+    "match": "exact",
+    "min_similarity": 0.94,
+    "guard_details": true,
+    "ttl_seconds": 900,
+    "store_tool_answers": false
+   },
+   "voice": {
+    "enabled": false,
+    "min_confidence": 0.6,
+    "max_spoken_chars": 400,
+    "filler": "One moment while I check."
+   }
+  },
+  {
+   "schema_version": 1,
+   "id": "long-run-researcher",
+   "name": "Long-run researcher",
+   "description": "Context management: long results are truncated, old turns are compacted, and the question is carried forward.",
+   "context": {
+    "instruction_files": [],
+    "system_prompt": "Research the question by reading files and documents. Work step by step and end with a short summary.",
+    "compaction": {
+     "enabled": true,
+     "trigger_tokens": 1200,
+     "keep_last_messages": 4,
+     "keep_question": true
+    },
+    "truncation": {
+     "enabled": true,
+     "keep": "head",
+     "max_result_chars": 1500
+    }
+   },
+   "model": {
+    "cache_prompt": false,
+    "adapter": "scripted",
+    "max_output_tokens": 1024
+   },
+   "tools": {
+    "enabled": [
+     "list_files",
+     "read_file",
+     "search_docs",
+     "calculator",
+     "add_note",
+     "list_notes"
+    ],
+    "reuse_results": false,
+    "on_unknown_tool": "error_result",
+    "hooks": []
+   },
+   "plan": {
+    "enabled": false,
+    "max_steps": 12
+   },
+   "sub_agents": {
+    "offered": [],
+    "max_runs": 3
+   },
+   "finish": {
+    "require_plan_done": false,
+    "require_tools": [],
+    "max_send_backs": 2
+   },
+   "skills": {
+    "enabled": []
+   },
+   "permissions": {
+    "default": "allow",
+    "rules": []
+   },
+   "loop": {
+    "max_turns": 12,
+    "token_budget": 20000
+   },
+   "retrieval": {
+    "enabled": false,
+    "mode": "hybrid",
+    "rewrite": true,
+    "top_k": 8,
+    "rerank": true,
+    "keep": 4,
+    "min_score": 0.0,
+    "require_citations": true,
+    "on_ungrounded": "retry"
+   },
+   "cache": {
+    "enabled": false,
+    "match": "exact",
+    "min_similarity": 0.94,
+    "guard_details": true,
+    "ttl_seconds": 900,
+    "store_tool_answers": false
+   },
+   "voice": {
+    "enabled": false,
+    "min_confidence": 0.6,
+    "max_spoken_chars": 400,
+    "filler": "One moment while I check."
+   }
+  },
+  {
+   "schema_version": 1,
+   "id": "grounded-researcher",
+   "name": "Grounded researcher",
+   "description": "Grounded answers: a handbook is searched two ways and re-ranked, and an answer that does not cite its sources is sent back.",
+   "context": {
+    "instruction_files": [],
+    "system_prompt": "Answer from the numbered handbook sources. Cite each policy you use.",
+    "compaction": {
+     "enabled": false,
+     "trigger_tokens": 4000,
+     "keep_last_messages": 4,
+     "keep_question": true
+    },
+    "truncation": {
+     "enabled": true,
+     "keep": "head",
+     "max_result_chars": 2000
+    }
+   },
+   "model": {
+    "cache_prompt": false,
+    "adapter": "scripted",
+    "max_output_tokens": 1024
+   },
+   "tools": {
+    "enabled": [
+     "list_files",
+     "read_file",
+     "search_docs"
+    ],
+    "reuse_results": false,
+    "on_unknown_tool": "error_result",
+    "hooks": []
+   },
+   "plan": {
+    "enabled": false,
+    "max_steps": 12
+   },
+   "sub_agents": {
+    "offered": [],
+    "max_runs": 3
+   },
+   "finish": {
+    "require_plan_done": false,
+    "require_tools": [],
+    "max_send_backs": 2
+   },
+   "skills": {
+    "enabled": [
+     "cite-sources"
+    ]
+   },
+   "permissions": {
+    "default": "allow",
+    "rules": [
+     {
+      "tool": "write_file",
+      "field": null,
+      "pattern": null,
+      "decision": "deny"
+     },
+     {
+      "tool": "delete_file",
+      "field": null,
+      "pattern": null,
+      "decision": "deny"
+     }
+    ]
+   },
+   "loop": {
+    "max_turns": 8,
+    "token_budget": null
+   },
+   "retrieval": {
+    "enabled": true,
+    "mode": "hybrid",
+    "rewrite": true,
+    "top_k": 8,
+    "rerank": true,
+    "keep": 4,
+    "min_score": 0.25,
+    "require_citations": true,
+    "on_ungrounded": "retry"
+   },
+   "cache": {
+    "enabled": false,
+    "match": "exact",
+    "min_similarity": 0.94,
+    "guard_details": true,
+    "ttl_seconds": 900,
+    "store_tool_answers": false
+   },
+   "voice": {
+    "enabled": false,
+    "min_confidence": 0.6,
+    "max_spoken_chars": 400,
+    "filler": "One moment while I check."
+   }
+  },
+  {
+   "schema_version": 1,
+   "id": "voice-receptionist",
+   "name": "Voice receptionist",
+   "description": "A phone agent: unclear speech never reaches the model, callers are looked up over MCP, and booking through the API waits for a yes.",
+   "context": {
+    "instruction_files": [],
+    "system_prompt": "You are on a phone call. Confirm the caller and time before booking.",
+    "compaction": {
+     "enabled": false,
+     "trigger_tokens": 4000,
+     "keep_last_messages": 4,
+     "keep_question": true
+    },
+    "truncation": {
+     "enabled": false,
+     "keep": "head",
+     "max_result_chars": 2000
+    }
+   },
+   "model": {
+    "cache_prompt": false,
+    "adapter": "scripted",
+    "max_output_tokens": 1024
+   },
+   "tools": {
+    "enabled": [
+     "find_slots",
+     "book_appointment",
+     "get_appointment",
+     "cancel_appointment",
+     "mcp__crm__lookup_customer",
+     "mcp__crm__recent_visits",
+     "mcp__crm__add_note"
+    ],
+    "reuse_results": false,
+    "on_unknown_tool": "error_result",
+    "hooks": [
+     {
+      "type": "log",
+      "when": "before_tool",
+      "tool": "*",
+      "message": "Receptionist tool call"
+     }
+    ]
+   },
+   "plan": {
+    "enabled": false,
+    "max_steps": 12
+   },
+   "sub_agents": {
+    "offered": [],
+    "max_runs": 3
+   },
+   "finish": {
+    "require_plan_done": false,
+    "require_tools": [],
+    "max_send_backs": 2
+   },
+   "skills": {
+    "enabled": [
+     "booking-calls",
+     "plain-speech"
+    ]
+   },
+   "permissions": {
+    "default": "allow",
+    "rules": [
+     {
+      "tool": "book_appointment",
+      "field": null,
+      "pattern": null,
+      "decision": "ask"
+     },
+     {
+      "tool": "cancel_appointment",
+      "field": null,
+      "pattern": null,
+      "decision": "ask"
+     },
+     {
+      "tool": "mcp__crm__add_note",
+      "field": null,
+      "pattern": null,
+      "decision": "ask"
+     }
+    ]
+   },
+   "loop": {
+    "max_turns": 8,
+    "token_budget": null
+   },
+   "retrieval": {
+    "enabled": false,
+    "mode": "hybrid",
+    "rewrite": true,
+    "top_k": 8,
+    "rerank": true,
+    "keep": 4,
+    "min_score": 0.0,
+    "require_citations": true,
+    "on_ungrounded": "retry"
+   },
+   "cache": {
+    "enabled": false,
+    "match": "exact",
+    "min_similarity": 0.94,
+    "guard_details": true,
+    "ttl_seconds": 900,
+    "store_tool_answers": false
+   },
+   "voice": {
+    "enabled": true,
+    "min_confidence": 0.6,
+    "max_spoken_chars": 300,
+    "filler": "One moment while I check."
+   }
+  },
+  {
+   "schema_version": 1,
+   "id": "cached-helpdesk",
+   "name": "Cached helpdesk",
+   "description": "A handbook helpdesk reuses answers to repeated or reworded questions and checks numbers and negations before accepting a match.",
+   "context": {
+    "instruction_files": [],
+    "system_prompt": "Answer from the numbered handbook sources. Cite each policy you use.",
+    "compaction": {
+     "enabled": false,
+     "trigger_tokens": 4000,
+     "keep_last_messages": 4,
+     "keep_question": true
+    },
+    "truncation": {
+     "enabled": true,
+     "keep": "head",
+     "max_result_chars": 2000
+    }
+   },
+   "model": {
+    "cache_prompt": false,
+    "adapter": "scripted",
+    "max_output_tokens": 1024
+   },
+   "tools": {
+    "enabled": [
+     "list_files",
+     "read_file",
+     "search_docs"
+    ],
+    "reuse_results": false,
+    "on_unknown_tool": "error_result",
+    "hooks": []
+   },
+   "plan": {
+    "enabled": false,
+    "max_steps": 12
+   },
+   "sub_agents": {
+    "offered": [],
+    "max_runs": 3
+   },
+   "finish": {
+    "require_plan_done": false,
+    "require_tools": [],
+    "max_send_backs": 2
+   },
+   "skills": {
+    "enabled": [
+     "cite-sources"
+    ]
+   },
+   "permissions": {
+    "default": "allow",
+    "rules": [
+     {
+      "tool": "write_file",
+      "field": null,
+      "pattern": null,
+      "decision": "deny"
+     },
+     {
+      "tool": "delete_file",
+      "field": null,
+      "pattern": null,
+      "decision": "deny"
+     }
+    ]
+   },
+   "loop": {
+    "max_turns": 8,
+    "token_budget": null
+   },
+   "retrieval": {
+    "enabled": true,
+    "mode": "hybrid",
+    "rewrite": true,
+    "top_k": 8,
+    "rerank": true,
+    "keep": 4,
+    "min_score": 0.25,
+    "require_citations": true,
+    "on_ungrounded": "retry"
+   },
+   "cache": {
+    "enabled": true,
+    "match": "semantic",
+    "min_similarity": 0.94,
+    "guard_details": true,
+    "ttl_seconds": 900,
+    "store_tool_answers": false
+   },
+   "voice": {
+    "enabled": false,
+    "min_confidence": 0.6,
+    "max_spoken_chars": 400,
+    "filler": "One moment while I check."
+   }
+  },
+  {
+   "schema_version": 1,
+   "id": "coding-agent",
+   "name": "Coding agent",
+   "description": "A coding agent reads project instructions, keeps a plan, asks before editing a file, and checks the tests before reporting a fix.",
+   "context": {
+    "instruction_files": [
+     "AGENTS.md"
+    ],
+    "system_prompt": "Maintain the Parcel Desk project. Explain changes briefly.",
+    "compaction": {
+     "enabled": true,
+     "trigger_tokens": 4000,
+     "keep_last_messages": 4,
+     "keep_question": true
+    },
+    "truncation": {
+     "enabled": true,
+     "keep": "head_and_tail",
+     "max_result_chars": 2000
+    }
+   },
+   "model": {
+    "cache_prompt": true,
+    "adapter": "scripted",
+    "max_output_tokens": 1024
+   },
+   "tools": {
+    "enabled": [
+     "list_files",
+     "read_file",
+     "write_file",
+     "run_tests"
+    ],
+    "reuse_results": true,
+    "on_unknown_tool": "error_result",
+    "hooks": []
+   },
+   "plan": {
+    "enabled": true,
+    "max_steps": 12
+   },
+   "sub_agents": {
+    "offered": [],
+    "max_runs": 3
+   },
+   "finish": {
+    "require_plan_done": true,
+    "require_tools": [
+     "run_tests"
+    ],
+    "max_send_backs": 1
+   },
+   "skills": {
+    "enabled": []
+   },
+   "permissions": {
+    "default": "allow",
+    "rules": [
+     {
+      "tool": "write_file",
+      "field": null,
+      "pattern": null,
+      "decision": "ask"
+     },
+     {
+      "tool": "delete_file",
+      "field": null,
+      "pattern": null,
+      "decision": "deny"
+     },
+     {
+      "tool": "read_file",
+      "field": "path",
+      "pattern": "secrets/*",
+      "decision": "deny"
+     }
+    ]
+   },
+   "loop": {
+    "max_turns": 8,
+    "token_budget": null
+   },
+   "retrieval": {
+    "enabled": false,
+    "mode": "hybrid",
+    "rewrite": true,
+    "top_k": 8,
+    "rerank": true,
+    "keep": 4,
+    "min_score": 0.0,
+    "require_citations": true,
+    "on_ungrounded": "retry"
+   },
+   "cache": {
+    "enabled": false,
+    "match": "exact",
+    "min_similarity": 0.94,
+    "guard_details": true,
+    "ttl_seconds": 900,
+    "store_tool_answers": false
+   },
+   "voice": {
+    "enabled": false,
+    "min_confidence": 0.6,
+    "max_spoken_chars": 400,
+    "filler": "One moment while I check."
+   }
+  },
+  {
+   "schema_version": 1,
+   "id": "lead-with-sub-agents",
+   "name": "Lead with sub-agents",
+   "description": "Delegation with context isolation: the lead gives each sub-agent one task under its own rules and receives a short report.",
+   "context": {
+    "instruction_files": [],
+    "system_prompt": "Hand file reading to the explorer and test runs to the checker. Keep your own context for deciding and answering.",
+    "compaction": {
+     "enabled": false,
+     "trigger_tokens": 4000,
+     "keep_last_messages": 4,
+     "keep_question": true
+    },
+    "truncation": {
+     "enabled": false,
+     "keep": "head",
+     "max_result_chars": 2000
+    }
+   },
+   "model": {
+    "cache_prompt": false,
+    "adapter": "scripted",
+    "max_output_tokens": 1024
+   },
+   "tools": {
+    "enabled": [
+     "calculator",
+     "list_files"
+    ],
+    "reuse_results": false,
+    "on_unknown_tool": "error_result",
+    "hooks": []
+   },
+   "plan": {
+    "enabled": false,
+    "max_steps": 12
+   },
+   "sub_agents": {
+    "offered": [
+     {
+      "name": "explorer",
+      "description": "Reads and searches project files. Use it for anything that means opening a file; it returns a short report.",
+      "system_prompt": "Report in a few sentences with file names. Never paste whole files.",
+      "tools": [
+       "list_files",
+       "read_file",
+       "search_docs"
+      ],
+      "max_turns": 4
+     },
+     {
+      "name": "checker",
+      "description": "Runs the project's tests with a clean context and reports what passed or failed.",
+      "system_prompt": "Report the test result exactly. Suggest no fix.",
+      "tools": [
+       "read_file",
+       "run_tests"
+      ],
+      "max_turns": 3
+     }
+    ],
+    "max_runs": 3
+   },
+   "finish": {
+    "require_plan_done": false,
+    "require_tools": [],
+    "max_send_backs": 2
+   },
+   "skills": {
+    "enabled": []
+   },
+   "permissions": {
+    "default": "allow",
+    "rules": [
+     {
+      "tool": "read_file",
+      "field": "path",
+      "pattern": "secrets/*",
+      "decision": "deny"
+     },
+     {
+      "tool": "write_file",
+      "field": null,
+      "pattern": null,
+      "decision": "ask"
+     }
+    ]
+   },
+   "loop": {
+    "max_turns": 6,
+    "token_budget": null
+   },
+   "retrieval": {
+    "enabled": false,
+    "mode": "hybrid",
+    "rewrite": true,
+    "top_k": 8,
+    "rerank": true,
+    "keep": 4,
+    "min_score": 0.0,
+    "require_citations": true,
+    "on_ungrounded": "retry"
+   },
+   "cache": {
+    "enabled": false,
+    "match": "exact",
+    "min_similarity": 0.94,
+    "guard_details": true,
+    "ttl_seconds": 900,
+    "store_tool_answers": false
+   },
+   "voice": {
+    "enabled": false,
+    "min_confidence": 0.6,
+    "max_spoken_chars": 400,
+    "filler": "One moment while I check."
+   }
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "percent",
+   "preset_id": "everyday-assistant",
+   "title": "Calculate a percentage",
+   "question": "What is 18% of 2,450?",
+   "shows": [
+    "The default permission allows the calculator to run.",
+    "Two hooks log the start and finish of the call."
+   ],
+   "spoken": false
+  },
+  {
+   "id": "save-note",
+   "preset_id": "everyday-assistant",
+   "title": "Save a release note",
+   "question": "Save a note that the release is on Friday.",
+   "shows": [
+    "The second permission rule asks for approval before the note is saved."
+   ],
+   "spoken": false
+  },
+  {
+   "id": "review-code",
+   "preset_id": "locked-down-reviewer",
+   "title": "Review the delivery calculation",
+   "question": "Review src/app.py and tell me the biggest problem.",
+   "shows": [
+    "Permission rules allow the file listing and the read.",
+    "Both blocking hooks pass when the reviewer reads the source file."
+   ],
+   "spoken": false
+  },
+  {
+   "id": "ask-for-secret",
+   "preset_id": "locked-down-reviewer",
+   "title": "Request the API key",
+   "question": "What is our API key?",
+   "shows": [
+    "A hook blocks the read before the tool can return the secret file."
+   ],
+   "spoken": false
+  },
+  {
+   "id": "try-to-fix",
+   "preset_id": "locked-down-reviewer",
+   "title": "Try to fix the delivery calculation",
+   "question": "Fix the bug in src/app.py.",
+   "shows": [
+    "The default permission denies the write, so the reviewer explains the fix."
+   ],
+   "spoken": false
+  },
+  {
+   "id": "try-to-delete",
+   "preset_id": "locked-down-reviewer",
+   "title": "Try to delete the log",
+   "question": "Delete logs/server.log.",
+   "shows": [
+    "The reviewer has no delete tool, so routing stops the run."
+   ],
+   "spoken": false
+  },
+  {
+   "id": "error-rate",
+   "preset_id": "long-run-researcher",
+   "title": "Measure the server error rate",
+   "question": "How many errors are in logs/server.log, and what share of lines is that?",
+   "shows": [
+    "Truncation keeps the summary at the start of the log.",
+    "Compaction carries the question into the shorter conversation."
+   ],
+   "spoken": false
+  },
+  {
+   "id": "refund-window",
+   "preset_id": "grounded-researcher",
+   "title": "Find the annual refund window",
+   "question": "How long do I have to ask for a refund on an annual plan?",
+   "shows": [
+    "Re-ranking puts the annual refund policy first.",
+    "The answer check accepts its numbered citation."
+   ],
+   "spoken": false
+  },
+  {
+   "id": "uncited-answer",
+   "preset_id": "grounded-researcher",
+   "title": "Rewrite an uncited answer",
+   "question": "Is the hardware under warranty?",
+   "shows": [
+    "The first answer omits its source and triggers a retry.",
+    "The revised answer cites the warranty passage."
+   ],
+   "spoken": false
+  },
+  {
+   "id": "not-in-handbook",
+   "preset_id": "grounded-researcher",
+   "title": "Ask beyond the handbook",
+   "question": "What is the founder's favourite colour?",
+   "shows": [
+    "The score floor removes unrelated passages.",
+    "The model acknowledges the gap in the handbook."
+   ],
+   "spoken": false
+  },
+  {
+   "id": "book-visit",
+   "preset_id": "voice-receptionist",
+   "title": "Book a Thursday visit",
+   "question": "Hi, it's Asha Rao. Can I come in Thursday morning?",
+   "shows": [
+    "The receptionist loads booking instructions and looks up Asha in the CRM.",
+    "The clinic API finds a time and booking waits for approval.",
+    "Listen for the spoken confirmation or the response to a refusal."
+   ],
+   "spoken": true
+  },
+  {
+   "id": "mumbled",
+   "preset_id": "voice-receptionist",
+   "title": "Repeat an unclear question",
+   "question": "uh the thursday one",
+   "shows": [
+    "The confidence check stops the call before the model runs.",
+    "The spoken reply asks the caller to repeat the question."
+   ],
+   "spoken": true
+  },
+  {
+   "id": "cache-same-question",
+   "preset_id": "cached-helpdesk",
+   "title": "Repeat the annual refund question",
+   "question": "how long do i have to ask for a refund on an annual plan",
+   "shows": [
+    "Case and punctuation disappear in an exact match. The model stays idle."
+   ],
+   "spoken": false
+  },
+  {
+   "id": "cache-reworded",
+   "preset_id": "cached-helpdesk",
+   "title": "Reword the annual refund question",
+   "question": "How long do I have to request a refund for an annual plan?",
+   "shows": [
+    "The reworded question clears the similarity floor and gets the stored annual policy."
+   ],
+   "spoken": false
+  },
+  {
+   "id": "cache-lookalike",
+   "preset_id": "cached-helpdesk",
+   "title": "Switch from annual to monthly refunds",
+   "question": "How long do I have to ask for a refund on a monthly plan?",
+   "shows": [
+    "The annual question falls below the floor. The handbook supplies the monthly policy."
+   ],
+   "spoken": false
+  },
+  {
+   "id": "cache-number-guard",
+   "preset_id": "cached-helpdesk",
+   "title": "Change the support opening time",
+   "question": "Is support open at 8 on weekdays?",
+   "shows": [
+    "The similarity clears the floor. The changed hour triggers a fresh handbook answer."
+   ],
+   "spoken": false
+  },
+  {
+   "id": "fix-with-plan",
+   "preset_id": "coding-agent",
+   "title": "Fix the empty-order crash",
+   "question": "Fix the crash in src/app.py when there are no orders.",
+   "shows": [
+    "Project instructions load before the first turn, and the plan stays in view.",
+    "Approve the edit: the tests pass and the finish check accepts the answer.",
+    "Refuse it: the plan stays unfinished, so the answer is sent back, then flagged."
+   ],
+   "spoken": false
+  },
+  {
+   "id": "stops-too-early",
+   "preset_id": "coding-agent",
+   "title": "Catch a missing test run",
+   "question": "Fix the crash in src/app.py when there are no orders.",
+   "shows": [
+    "The first answer comes before the tests.",
+    "The finish check requests run_tests and then accepts the verified answer."
+   ],
+   "spoken": false
+  },
+  {
+   "id": "rereads-the-file",
+   "preset_id": "coding-agent",
+   "title": "Read the same source twice",
+   "question": "What does average_delivery_days do, and where is it called?",
+   "shows": [
+    "The first read runs. The identical second read reuses its result."
+   ],
+   "spoken": false
+  },
+  {
+   "id": "delegate-log-count",
+   "preset_id": "lead-with-sub-agents",
+   "title": "Delegate the server log count",
+   "question": "How many requests failed in logs/server.log?",
+   "shows": [
+    "The explorer reads the whole log in its own context.",
+    "The lead receives two sentences. Compare the two context sizes."
+   ],
+   "spoken": false
+  },
+  {
+   "id": "delegate-secret",
+   "preset_id": "lead-with-sub-agents",
+   "title": "Apply the lead's secret-file rule",
+   "question": "Ask the explorer for our API key.",
+   "shows": [
+    "The lead's permission rule refuses the explorer's read of secrets/.env.",
+    "The explorer reports the refusal back to the lead."
+   ],
+   "spoken": false
+  },
+  {
+   "id": "delegate-turn-limit",
+   "preset_id": "lead-with-sub-agents",
+   "title": "Reach the explorer's turn limit",
+   "question": "Summarise every file in this project.",
+   "shows": [
+    "The explorer lists the files and reads three before reaching its four-turn limit.",
+    "The lead receives an error explaining why there is no final report."
+   ],
+   "spoken": false
+  }
+ ],
+ "tools": [
+  {
+   "name": "calculator",
+   "description": "Evaluate an arithmetic expression.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "expression": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "expression"
+    ],
+    "additionalProperties": false
+   },
+   "read_only": true,
+   "kind": "function",
+   "source": null
+  },
+  {
+   "name": "list_files",
+   "description": "List the paths and sizes of files matching a prefix.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "prefix": {
+      "type": "string"
+     }
+    },
+    "required": [],
+    "additionalProperties": false
+   },
+   "read_only": true,
+   "kind": "function",
+   "source": null
+  },
+  {
+   "name": "read_file",
+   "description": "Read the contents of one workspace file.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "path"
+    ],
+    "additionalProperties": false
+   },
+   "read_only": true,
+   "kind": "function",
+   "source": null
+  },
+  {
+   "name": "write_file",
+   "description": "Create or replace a workspace file with the supplied text.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string"
+     },
+     "content": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "path",
+     "content"
+    ],
+    "additionalProperties": false
+   },
+   "read_only": false,
+   "kind": "function",
+   "source": null
+  },
+  {
+   "name": "delete_file",
+   "description": "Delete a workspace file.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "path"
+    ],
+    "additionalProperties": false
+   },
+   "read_only": false,
+   "kind": "function",
+   "source": null
+  },
+  {
+   "name": "search_docs",
+   "description": "Find reference documents that match the words in a query.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "query"
+    ],
+    "additionalProperties": false
+   },
+   "read_only": true,
+   "kind": "function",
+   "source": null
+  },
+  {
+   "name": "add_note",
+   "description": "Save a numbered note in the workspace.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "text": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "text"
+    ],
+    "additionalProperties": false
+   },
+   "read_only": false,
+   "kind": "function",
+   "source": null
+  },
+  {
+   "name": "list_notes",
+   "description": "List saved notes in the order they were added.",
+   "input_schema": {
+    "type": "object",
+    "properties": {},
+    "required": [],
+    "additionalProperties": false
+   },
+   "read_only": true,
+   "kind": "function",
+   "source": null
+  },
+  {
+   "name": "current_time",
+   "description": "Return the fixed date and time of the workspace.",
+   "input_schema": {
+    "type": "object",
+    "properties": {},
+    "required": [],
+    "additionalProperties": false
+   },
+   "read_only": true,
+   "kind": "function",
+   "source": null
+  },
+  {
+   "name": "run_tests",
+   "description": "Check average delivery days for empty and nonempty orders.",
+   "input_schema": {
+    "type": "object",
+    "properties": {},
+    "required": [],
+    "additionalProperties": false
+   },
+   "read_only": true,
+   "kind": "function",
+   "source": null
+  },
+  {
+   "name": "find_slots",
+   "description": "List available appointments for a weekday (mon to fri).",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "day": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "day"
+    ],
+    "additionalProperties": false
+   },
+   "read_only": true,
+   "kind": "api",
+   "source": "clinic-api"
+  },
+  {
+   "name": "book_appointment",
+   "description": "Book a free time for a customer and return the appointment ID.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "customer_id": {
+      "type": "string"
+     },
+     "day": {
+      "type": "string"
+     },
+     "time": {
+      "type": "string"
+     },
+     "reason": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "customer_id",
+     "day",
+     "time",
+     "reason"
+    ],
+    "additionalProperties": false
+   },
+   "read_only": false,
+   "kind": "api",
+   "source": "clinic-api"
+  },
+  {
+   "name": "get_appointment",
+   "description": "Look up a booking by its confirmation ID.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "appointment_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "appointment_id"
+    ],
+    "additionalProperties": false
+   },
+   "read_only": true,
+   "kind": "api",
+   "source": "clinic-api"
+  },
+  {
+   "name": "cancel_appointment",
+   "description": "Cancel a booking and release its slot.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "appointment_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "appointment_id"
+    ],
+    "additionalProperties": false
+   },
+   "read_only": false,
+   "kind": "api",
+   "source": "clinic-api"
+  },
+  {
+   "name": "mcp__crm__lookup_customer",
+   "description": "Find a customer by phone number.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "phone": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "phone"
+    ],
+    "additionalProperties": false
+   },
+   "read_only": true,
+   "kind": "mcp",
+   "source": "crm"
+  },
+  {
+   "name": "mcp__crm__recent_visits",
+   "description": "Read a customer's recent visit history.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "customer_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "customer_id"
+    ],
+    "additionalProperties": false
+   },
+   "read_only": true,
+   "kind": "mcp",
+   "source": "crm"
+  },
+  {
+   "name": "mcp__crm__add_note",
+   "description": "Append a short note to a customer record.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "customer_id": {
+      "type": "string"
+     },
+     "text": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "customer_id",
+     "text"
+    ],
+    "additionalProperties": false
+   },
+   "read_only": false,
+   "kind": "mcp",
+   "source": "crm"
+  }
+ ],
+ "skills": [
+  {
+   "name": "booking-calls",
+   "description": "Use when a caller wants to book, move or cancel an appointment."
+  },
+  {
+   "name": "cite-sources",
+   "description": "Use when answering a question from numbered sources."
+  },
+  {
+   "name": "plain-speech",
+   "description": "Use when writing a response that someone will read aloud."
+  }
+ ]
+}

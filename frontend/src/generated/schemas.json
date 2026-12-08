@@ -1,0 +1,5247 @@
+{
+  "$defs": {
+    "AnswerCacheConfig-Input": {
+      "additionalProperties": false,
+      "description": "Matching, expiry and admission policy for reusable answers.",
+      "properties": {
+        "enabled": {
+          "default": false,
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "guard_details": {
+          "default": true,
+          "title": "Guard Details",
+          "type": "boolean"
+        },
+        "match": {
+          "default": "exact",
+          "enum": [
+            "exact",
+            "semantic"
+          ],
+          "title": "Match",
+          "type": "string"
+        },
+        "min_similarity": {
+          "default": 0.94,
+          "maximum": 1,
+          "minimum": 0.5,
+          "title": "Min Similarity",
+          "type": "number"
+        },
+        "store_tool_answers": {
+          "default": false,
+          "title": "Store Tool Answers",
+          "type": "boolean"
+        },
+        "ttl_seconds": {
+          "default": 900,
+          "maximum": 86400,
+          "minimum": 1,
+          "title": "Ttl Seconds",
+          "type": "integer"
+        }
+      },
+      "title": "AnswerCacheConfig",
+      "type": "object"
+    },
+    "AnswerCacheConfig-Output": {
+      "additionalProperties": false,
+      "description": "Matching, expiry and admission policy for reusable answers.",
+      "properties": {
+        "enabled": {
+          "default": false,
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "guard_details": {
+          "default": true,
+          "title": "Guard Details",
+          "type": "boolean"
+        },
+        "match": {
+          "default": "exact",
+          "enum": [
+            "exact",
+            "semantic"
+          ],
+          "title": "Match",
+          "type": "string"
+        },
+        "min_similarity": {
+          "default": 0.94,
+          "maximum": 1,
+          "minimum": 0.5,
+          "title": "Min Similarity",
+          "type": "number"
+        },
+        "store_tool_answers": {
+          "default": false,
+          "title": "Store Tool Answers",
+          "type": "boolean"
+        },
+        "ttl_seconds": {
+          "default": 900,
+          "maximum": 86400,
+          "minimum": 1,
+          "title": "Ttl Seconds",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "enabled",
+        "match",
+        "min_similarity",
+        "guard_details",
+        "ttl_seconds",
+        "store_tool_answers"
+      ],
+      "title": "AnswerCacheConfig",
+      "type": "object"
+    },
+    "AnswerChecked": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "enum": [
+            "accepted",
+            "retry",
+            "flagged"
+          ],
+          "title": "Action",
+          "type": "string"
+        },
+        "citations": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Citations",
+          "type": "array"
+        },
+        "duration_ms": {
+          "title": "Duration Ms",
+          "type": "integer"
+        },
+        "elapsed_ms": {
+          "title": "Elapsed Ms",
+          "type": "integer"
+        },
+        "grounded": {
+          "title": "Grounded",
+          "type": "boolean"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "seq": {
+          "title": "Seq",
+          "type": "integer"
+        },
+        "turn": {
+          "title": "Turn",
+          "type": "integer"
+        },
+        "type": {
+          "const": "answer_checked",
+          "default": "answer_checked",
+          "title": "Type",
+          "type": "string"
+        },
+        "unknown": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Unknown",
+          "type": "array"
+        }
+      },
+      "required": [
+        "type",
+        "run_id",
+        "seq",
+        "elapsed_ms",
+        "turn",
+        "grounded",
+        "citations",
+        "unknown",
+        "action",
+        "duration_ms"
+      ],
+      "title": "AnswerChecked",
+      "type": "object"
+    },
+    "ApiError": {
+      "additionalProperties": false,
+      "description": "A refusal from an HTTP endpoint, with a sentence that can be shown as it is.",
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "ApiError",
+      "type": "object"
+    },
+    "BlockHook-Input": {
+      "additionalProperties": false,
+      "description": "Prevent a tool call whose input matches the glob.",
+      "properties": {
+        "field": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Field"
+        },
+        "message": {
+          "default": "Blocked by a hook.",
+          "maxLength": 200,
+          "title": "Message",
+          "type": "string"
+        },
+        "pattern": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Pattern",
+          "type": "string"
+        },
+        "tool": {
+          "default": "*",
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Tool",
+          "type": "string"
+        },
+        "type": {
+          "const": "block",
+          "default": "block",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "pattern"
+      ],
+      "title": "BlockHook",
+      "type": "object"
+    },
+    "BlockHook-Output": {
+      "additionalProperties": false,
+      "description": "Prevent a tool call whose input matches the glob.",
+      "properties": {
+        "field": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Field"
+        },
+        "message": {
+          "default": "Blocked by a hook.",
+          "maxLength": 200,
+          "title": "Message",
+          "type": "string"
+        },
+        "pattern": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Pattern",
+          "type": "string"
+        },
+        "tool": {
+          "default": "*",
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Tool",
+          "type": "string"
+        },
+        "type": {
+          "const": "block",
+          "default": "block",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "tool",
+        "field",
+        "pattern",
+        "message"
+      ],
+      "title": "BlockHook",
+      "type": "object"
+    },
+    "CacheChecked": {
+      "additionalProperties": false,
+      "properties": {
+        "age_seconds": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Age Seconds"
+        },
+        "duration_ms": {
+          "title": "Duration Ms",
+          "type": "integer"
+        },
+        "elapsed_ms": {
+          "title": "Elapsed Ms",
+          "type": "integer"
+        },
+        "hit": {
+          "title": "Hit",
+          "type": "boolean"
+        },
+        "kind": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MatchKind"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "matched_question": {
+          "anyOf": [
+            {
+              "maxLength": 2000,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Matched Question"
+        },
+        "rejected": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Rejection"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "semantic_available": {
+          "title": "Semantic Available",
+          "type": "boolean"
+        },
+        "seq": {
+          "title": "Seq",
+          "type": "integer"
+        },
+        "similarity": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Similarity"
+        },
+        "skipped": {
+          "anyOf": [
+            {
+              "const": "follow_up",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Skipped"
+        },
+        "type": {
+          "const": "cache_checked",
+          "default": "cache_checked",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "run_id",
+        "seq",
+        "elapsed_ms",
+        "skipped",
+        "hit",
+        "kind",
+        "matched_question",
+        "similarity",
+        "age_seconds",
+        "rejected",
+        "semantic_available",
+        "duration_ms"
+      ],
+      "title": "CacheChecked",
+      "type": "object"
+    },
+    "CacheStored": {
+      "additionalProperties": false,
+      "properties": {
+        "duration_ms": {
+          "title": "Duration Ms",
+          "type": "integer"
+        },
+        "elapsed_ms": {
+          "title": "Elapsed Ms",
+          "type": "integer"
+        },
+        "reason": {
+          "$ref": "#/$defs/StoreReason"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "seq": {
+          "title": "Seq",
+          "type": "integer"
+        },
+        "stored": {
+          "title": "Stored",
+          "type": "boolean"
+        },
+        "type": {
+          "const": "cache_stored",
+          "default": "cache_stored",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "run_id",
+        "seq",
+        "elapsed_ms",
+        "stored",
+        "reason",
+        "duration_ms"
+      ],
+      "title": "CacheStored",
+      "type": "object"
+    },
+    "Catalog": {
+      "additionalProperties": false,
+      "description": "Everything the app offers before a visitor builds anything of their own.",
+      "properties": {
+        "presets": {
+          "items": {
+            "$ref": "#/$defs/HarnessDefinition-Output"
+          },
+          "title": "Presets",
+          "type": "array"
+        },
+        "scenarios": {
+          "items": {
+            "$ref": "#/$defs/ScenarioSummary"
+          },
+          "title": "Scenarios",
+          "type": "array"
+        },
+        "skills": {
+          "items": {
+            "$ref": "#/$defs/SkillSummary"
+          },
+          "title": "Skills",
+          "type": "array"
+        },
+        "tools": {
+          "items": {
+            "$ref": "#/$defs/ToolSpec"
+          },
+          "title": "Tools",
+          "type": "array"
+        }
+      },
+      "required": [
+        "presets",
+        "scenarios",
+        "tools",
+        "skills"
+      ],
+      "title": "Catalog",
+      "type": "object"
+    },
+    "ChildEvent": {
+      "discriminator": {
+        "mapping": {
+          "answer_checked": "#/$defs/AnswerChecked",
+          "cache_checked": "#/$defs/CacheChecked",
+          "cache_stored": "#/$defs/CacheStored",
+          "context_built": "#/$defs/ContextBuilt",
+          "context_compacted": "#/$defs/ContextCompacted",
+          "context_retrieved": "#/$defs/ContextRetrieved",
+          "finish_checked": "#/$defs/FinishChecked",
+          "hook_ran": "#/$defs/HookRan",
+          "instructions_loaded": "#/$defs/InstructionsLoaded",
+          "loop_checked": "#/$defs/LoopChecked",
+          "model_called": "#/$defs/ModelCalled",
+          "model_failed": "#/$defs/ModelFailed",
+          "node_started": "#/$defs/NodeStarted",
+          "permission_decided": "#/$defs/PermissionDecided",
+          "permission_requested": "#/$defs/PermissionRequested",
+          "plan_updated": "#/$defs/PlanUpdated",
+          "run_finished": "#/$defs/RunFinished",
+          "run_started": "#/$defs/RunStarted",
+          "speech_heard": "#/$defs/SpeechHeard",
+          "speech_spoken": "#/$defs/SpeechSpoken",
+          "tool_finished": "#/$defs/ToolFinished",
+          "tool_result_truncated": "#/$defs/ToolResultTruncated",
+          "tool_routed": "#/$defs/ToolRouted"
+        },
+        "propertyName": "type"
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/RunStarted"
+        },
+        {
+          "$ref": "#/$defs/InstructionsLoaded"
+        },
+        {
+          "$ref": "#/$defs/PlanUpdated"
+        },
+        {
+          "$ref": "#/$defs/FinishChecked"
+        },
+        {
+          "$ref": "#/$defs/CacheChecked"
+        },
+        {
+          "$ref": "#/$defs/CacheStored"
+        },
+        {
+          "$ref": "#/$defs/NodeStarted"
+        },
+        {
+          "$ref": "#/$defs/ContextCompacted"
+        },
+        {
+          "$ref": "#/$defs/ContextRetrieved"
+        },
+        {
+          "$ref": "#/$defs/AnswerChecked"
+        },
+        {
+          "$ref": "#/$defs/SpeechHeard"
+        },
+        {
+          "$ref": "#/$defs/SpeechSpoken"
+        },
+        {
+          "$ref": "#/$defs/ContextBuilt"
+        },
+        {
+          "$ref": "#/$defs/ModelCalled"
+        },
+        {
+          "$ref": "#/$defs/ModelFailed"
+        },
+        {
+          "$ref": "#/$defs/ToolRouted"
+        },
+        {
+          "$ref": "#/$defs/PermissionRequested"
+        },
+        {
+          "$ref": "#/$defs/PermissionDecided"
+        },
+        {
+          "$ref": "#/$defs/HookRan"
+        },
+        {
+          "$ref": "#/$defs/ToolResultTruncated"
+        },
+        {
+          "$ref": "#/$defs/ToolFinished"
+        },
+        {
+          "$ref": "#/$defs/LoopChecked"
+        },
+        {
+          "$ref": "#/$defs/RunFinished"
+        }
+      ]
+    },
+    "ClientEnvelope": {
+      "description": "Carries the union of messages a page may send over the session connection.",
+      "properties": {
+        "message": {
+          "$ref": "#/$defs/ClientMessage"
+        }
+      },
+      "required": [
+        "message"
+      ],
+      "title": "ClientEnvelope",
+      "type": "object"
+    },
+    "ClientMessage": {
+      "discriminator": {
+        "mapping": {
+          "permission": "#/$defs/Permission",
+          "reset": "#/$defs/Reset",
+          "run": "#/$defs/Run",
+          "stop": "#/$defs/Stop"
+        },
+        "propertyName": "type"
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/Run"
+        },
+        {
+          "$ref": "#/$defs/Permission"
+        },
+        {
+          "$ref": "#/$defs/Stop"
+        },
+        {
+          "$ref": "#/$defs/Reset"
+        }
+      ]
+    },
+    "CompactionConfig-Input": {
+      "additionalProperties": false,
+      "description": "When to compact history and how much of the conversation to keep.",
+      "properties": {
+        "enabled": {
+          "default": false,
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "keep_last_messages": {
+          "default": 4,
+          "maximum": 100,
+          "minimum": 1,
+          "title": "Keep Last Messages",
+          "type": "integer"
+        },
+        "keep_question": {
+          "default": true,
+          "title": "Keep Question",
+          "type": "boolean"
+        },
+        "trigger_tokens": {
+          "default": 4000,
+          "minimum": 1,
+          "title": "Trigger Tokens",
+          "type": "integer"
+        }
+      },
+      "title": "CompactionConfig",
+      "type": "object"
+    },
+    "CompactionConfig-Output": {
+      "additionalProperties": false,
+      "description": "When to compact history and how much of the conversation to keep.",
+      "properties": {
+        "enabled": {
+          "default": false,
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "keep_last_messages": {
+          "default": 4,
+          "maximum": 100,
+          "minimum": 1,
+          "title": "Keep Last Messages",
+          "type": "integer"
+        },
+        "keep_question": {
+          "default": true,
+          "title": "Keep Question",
+          "type": "boolean"
+        },
+        "trigger_tokens": {
+          "default": 4000,
+          "minimum": 1,
+          "title": "Trigger Tokens",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "enabled",
+        "trigger_tokens",
+        "keep_last_messages",
+        "keep_question"
+      ],
+      "title": "CompactionConfig",
+      "type": "object"
+    },
+    "ContentBlock": {
+      "discriminator": {
+        "mapping": {
+          "provider": "#/$defs/ProviderBlock",
+          "text": "#/$defs/TextBlock",
+          "tool_result": "#/$defs/ToolResultBlock",
+          "tool_use": "#/$defs/ToolUseBlock"
+        },
+        "propertyName": "type"
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/TextBlock"
+        },
+        {
+          "$ref": "#/$defs/ToolUseBlock"
+        },
+        {
+          "$ref": "#/$defs/ToolResultBlock"
+        },
+        {
+          "$ref": "#/$defs/ProviderBlock"
+        }
+      ]
+    },
+    "ContextBuilt": {
+      "additionalProperties": false,
+      "description": "Snapshot the context about to be offered to the model.",
+      "properties": {
+        "duration_ms": {
+          "title": "Duration Ms",
+          "type": "integer"
+        },
+        "elapsed_ms": {
+          "title": "Elapsed Ms",
+          "type": "integer"
+        },
+        "messages": {
+          "items": {
+            "$ref": "#/$defs/Message"
+          },
+          "title": "Messages",
+          "type": "array"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "seq": {
+          "title": "Seq",
+          "type": "integer"
+        },
+        "system_prompt": {
+          "title": "System Prompt",
+          "type": "string"
+        },
+        "tokens": {
+          "$ref": "#/$defs/ContextTokens"
+        },
+        "tools": {
+          "items": {
+            "$ref": "#/$defs/ToolSpec"
+          },
+          "title": "Tools",
+          "type": "array"
+        },
+        "turn": {
+          "title": "Turn",
+          "type": "integer"
+        },
+        "type": {
+          "const": "context_built",
+          "default": "context_built",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "run_id",
+        "seq",
+        "elapsed_ms",
+        "turn",
+        "system_prompt",
+        "messages",
+        "tools",
+        "tokens",
+        "duration_ms"
+      ],
+      "title": "ContextBuilt",
+      "type": "object"
+    },
+    "ContextCompacted": {
+      "additionalProperties": false,
+      "description": "Report the prefix replaced and the context estimates on each side of the cut.",
+      "properties": {
+        "duration_ms": {
+          "title": "Duration Ms",
+          "type": "integer"
+        },
+        "elapsed_ms": {
+          "title": "Elapsed Ms",
+          "type": "integer"
+        },
+        "kept_question": {
+          "title": "Kept Question",
+          "type": "boolean"
+        },
+        "removed_messages": {
+          "title": "Removed Messages",
+          "type": "integer"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "seq": {
+          "title": "Seq",
+          "type": "integer"
+        },
+        "tokens_after": {
+          "$ref": "#/$defs/ContextTokens"
+        },
+        "tokens_before": {
+          "$ref": "#/$defs/ContextTokens"
+        },
+        "turn": {
+          "title": "Turn",
+          "type": "integer"
+        },
+        "type": {
+          "const": "context_compacted",
+          "default": "context_compacted",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "run_id",
+        "seq",
+        "elapsed_ms",
+        "turn",
+        "removed_messages",
+        "kept_question",
+        "tokens_before",
+        "tokens_after",
+        "duration_ms"
+      ],
+      "title": "ContextCompacted",
+      "type": "object"
+    },
+    "ContextConfig-Input": {
+      "additionalProperties": false,
+      "description": "Instructions supplied with every model request.",
+      "properties": {
+        "compaction": {
+          "$ref": "#/$defs/CompactionConfig-Input"
+        },
+        "instruction_files": {
+          "items": {
+            "$ref": "#/$defs/InstructionPath"
+          },
+          "maxItems": 5,
+          "title": "Instruction Files",
+          "type": "array"
+        },
+        "system_prompt": {
+          "default": "",
+          "maxLength": 20000,
+          "title": "System Prompt",
+          "type": "string"
+        },
+        "truncation": {
+          "$ref": "#/$defs/TruncationConfig-Input"
+        }
+      },
+      "title": "ContextConfig",
+      "type": "object"
+    },
+    "ContextConfig-Output": {
+      "additionalProperties": false,
+      "description": "Instructions supplied with every model request.",
+      "properties": {
+        "compaction": {
+          "$ref": "#/$defs/CompactionConfig-Output"
+        },
+        "instruction_files": {
+          "items": {
+            "$ref": "#/$defs/InstructionPath"
+          },
+          "maxItems": 5,
+          "title": "Instruction Files",
+          "type": "array"
+        },
+        "system_prompt": {
+          "default": "",
+          "maxLength": 20000,
+          "title": "System Prompt",
+          "type": "string"
+        },
+        "truncation": {
+          "$ref": "#/$defs/TruncationConfig-Output"
+        }
+      },
+      "required": [
+        "instruction_files",
+        "system_prompt",
+        "compaction",
+        "truncation"
+      ],
+      "title": "ContextConfig",
+      "type": "object"
+    },
+    "ContextRetrieved": {
+      "additionalProperties": false,
+      "properties": {
+        "candidates": {
+          "title": "Candidates",
+          "type": "integer"
+        },
+        "dropped": {
+          "title": "Dropped",
+          "type": "integer"
+        },
+        "duration_ms": {
+          "title": "Duration Ms",
+          "type": "integer"
+        },
+        "elapsed_ms": {
+          "title": "Elapsed Ms",
+          "type": "integer"
+        },
+        "embedder": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Embedder"
+        },
+        "mode_used": {
+          "$ref": "#/$defs/SearchMode"
+        },
+        "passages": {
+          "items": {
+            "$ref": "#/$defs/RetrievedPassage"
+          },
+          "maxItems": 20,
+          "title": "Passages",
+          "type": "array"
+        },
+        "queries": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Queries",
+          "type": "array"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "seq": {
+          "title": "Seq",
+          "type": "integer"
+        },
+        "tokens": {
+          "title": "Tokens",
+          "type": "integer"
+        },
+        "type": {
+          "const": "context_retrieved",
+          "default": "context_retrieved",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "run_id",
+        "seq",
+        "elapsed_ms",
+        "queries",
+        "mode_used",
+        "embedder",
+        "candidates",
+        "dropped",
+        "passages",
+        "tokens",
+        "duration_ms"
+      ],
+      "title": "ContextRetrieved",
+      "type": "object"
+    },
+    "ContextTokens": {
+      "additionalProperties": false,
+      "description": "Token estimates for each part of a model request.",
+      "properties": {
+        "history": {
+          "title": "History",
+          "type": "integer"
+        },
+        "system": {
+          "title": "System",
+          "type": "integer"
+        },
+        "tools": {
+          "title": "Tools",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "system",
+        "tools",
+        "history"
+      ],
+      "title": "ContextTokens",
+      "type": "object"
+    },
+    "DefinitionCheck": {
+      "additionalProperties": false,
+      "description": "Whether a harness definition can be run, and why not.",
+      "properties": {
+        "problems": {
+          "items": {
+            "$ref": "#/$defs/DefinitionProblem"
+          },
+          "maxItems": 50,
+          "title": "Problems",
+          "type": "array"
+        },
+        "valid": {
+          "title": "Valid",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "valid",
+        "problems"
+      ],
+      "title": "DefinitionCheck",
+      "type": "object"
+    },
+    "DefinitionProblem": {
+      "additionalProperties": false,
+      "description": "One thing wrong with a harness definition, and where.",
+      "properties": {
+        "message": {
+          "maxLength": 300,
+          "title": "Message",
+          "type": "string"
+        },
+        "path": {
+          "maxLength": 200,
+          "title": "Path",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "message"
+      ],
+      "title": "DefinitionProblem",
+      "type": "object"
+    },
+    "DetailMismatch": {
+      "enum": [
+        "different_numbers",
+        "different_negation"
+      ],
+      "type": "string"
+    },
+    "ErrorCode": {
+      "enum": [
+        "invalid_message",
+        "message_too_large",
+        "busy",
+        "no_run",
+        "unknown_scenario",
+        "live_unavailable",
+        "conversation_full",
+        "live_limit",
+        "run_limit",
+        "rate_limited",
+        "no_pending_permission",
+        "run_too_large",
+        "session_expired",
+        "idle",
+        "internal"
+      ],
+      "type": "string"
+    },
+    "ErrorMessage": {
+      "additionalProperties": false,
+      "description": "Explain a refusal or failure and whether the session is closing.",
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/ErrorCode"
+        },
+        "fatal": {
+          "title": "Fatal",
+          "type": "boolean"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "type": {
+          "const": "error",
+          "default": "error",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "code",
+        "message",
+        "fatal"
+      ],
+      "title": "ErrorMessage",
+      "type": "object"
+    },
+    "Event": {
+      "discriminator": {
+        "mapping": {
+          "agent_event": "#/$defs/SubAgentEvent",
+          "agent_finished": "#/$defs/SubAgentFinished",
+          "agent_started": "#/$defs/SubAgentStarted",
+          "answer_checked": "#/$defs/AnswerChecked",
+          "cache_checked": "#/$defs/CacheChecked",
+          "cache_stored": "#/$defs/CacheStored",
+          "context_built": "#/$defs/ContextBuilt",
+          "context_compacted": "#/$defs/ContextCompacted",
+          "context_retrieved": "#/$defs/ContextRetrieved",
+          "finish_checked": "#/$defs/FinishChecked",
+          "hook_ran": "#/$defs/HookRan",
+          "instructions_loaded": "#/$defs/InstructionsLoaded",
+          "loop_checked": "#/$defs/LoopChecked",
+          "model_called": "#/$defs/ModelCalled",
+          "model_failed": "#/$defs/ModelFailed",
+          "node_started": "#/$defs/NodeStarted",
+          "permission_decided": "#/$defs/PermissionDecided",
+          "permission_requested": "#/$defs/PermissionRequested",
+          "plan_updated": "#/$defs/PlanUpdated",
+          "run_finished": "#/$defs/RunFinished",
+          "run_started": "#/$defs/RunStarted",
+          "speech_heard": "#/$defs/SpeechHeard",
+          "speech_spoken": "#/$defs/SpeechSpoken",
+          "tool_finished": "#/$defs/ToolFinished",
+          "tool_result_truncated": "#/$defs/ToolResultTruncated",
+          "tool_routed": "#/$defs/ToolRouted"
+        },
+        "propertyName": "type"
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/RunStarted"
+        },
+        {
+          "$ref": "#/$defs/InstructionsLoaded"
+        },
+        {
+          "$ref": "#/$defs/PlanUpdated"
+        },
+        {
+          "$ref": "#/$defs/FinishChecked"
+        },
+        {
+          "$ref": "#/$defs/CacheChecked"
+        },
+        {
+          "$ref": "#/$defs/CacheStored"
+        },
+        {
+          "$ref": "#/$defs/NodeStarted"
+        },
+        {
+          "$ref": "#/$defs/ContextCompacted"
+        },
+        {
+          "$ref": "#/$defs/ContextRetrieved"
+        },
+        {
+          "$ref": "#/$defs/AnswerChecked"
+        },
+        {
+          "$ref": "#/$defs/SpeechHeard"
+        },
+        {
+          "$ref": "#/$defs/SpeechSpoken"
+        },
+        {
+          "$ref": "#/$defs/ContextBuilt"
+        },
+        {
+          "$ref": "#/$defs/ModelCalled"
+        },
+        {
+          "$ref": "#/$defs/ModelFailed"
+        },
+        {
+          "$ref": "#/$defs/ToolRouted"
+        },
+        {
+          "$ref": "#/$defs/PermissionRequested"
+        },
+        {
+          "$ref": "#/$defs/PermissionDecided"
+        },
+        {
+          "$ref": "#/$defs/HookRan"
+        },
+        {
+          "$ref": "#/$defs/ToolResultTruncated"
+        },
+        {
+          "$ref": "#/$defs/ToolFinished"
+        },
+        {
+          "$ref": "#/$defs/LoopChecked"
+        },
+        {
+          "$ref": "#/$defs/RunFinished"
+        },
+        {
+          "$ref": "#/$defs/SubAgentStarted"
+        },
+        {
+          "$ref": "#/$defs/SubAgentEvent"
+        },
+        {
+          "$ref": "#/$defs/SubAgentFinished"
+        }
+      ]
+    },
+    "EventMessage": {
+      "additionalProperties": false,
+      "description": "Carry one event from the harness stream.",
+      "properties": {
+        "event": {
+          "$ref": "#/$defs/Event"
+        },
+        "type": {
+          "const": "event",
+          "default": "event",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "event"
+      ],
+      "title": "EventMessage",
+      "type": "object"
+    },
+    "ExportRequest": {
+      "additionalProperties": false,
+      "description": "A harness definition and the form to export it in.",
+      "properties": {
+        "definition": {
+          "$ref": "#/$defs/HarnessDefinition-Input"
+        },
+        "format": {
+          "enum": [
+            "json",
+            "python",
+            "markdown"
+          ],
+          "title": "Format",
+          "type": "string"
+        }
+      },
+      "required": [
+        "definition",
+        "format"
+      ],
+      "title": "ExportRequest",
+      "type": "object"
+    },
+    "ExportResponse": {
+      "additionalProperties": false,
+      "description": "An exported harness as text, with a suggested file name.",
+      "properties": {
+        "content": {
+          "title": "Content",
+          "type": "string"
+        },
+        "filename": {
+          "title": "Filename",
+          "type": "string"
+        },
+        "format": {
+          "enum": [
+            "json",
+            "python",
+            "markdown"
+          ],
+          "title": "Format",
+          "type": "string"
+        },
+        "media_type": {
+          "title": "Media Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "format",
+        "filename",
+        "media_type",
+        "content"
+      ],
+      "title": "ExportResponse",
+      "type": "object"
+    },
+    "FinishChecked": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "enum": [
+            "accepted",
+            "sent_back",
+            "flagged"
+          ],
+          "title": "Action",
+          "type": "string"
+        },
+        "duration_ms": {
+          "title": "Duration Ms",
+          "type": "integer"
+        },
+        "elapsed_ms": {
+          "title": "Elapsed Ms",
+          "type": "integer"
+        },
+        "missing_tools": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Missing Tools",
+          "type": "array"
+        },
+        "passed": {
+          "title": "Passed",
+          "type": "boolean"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "seq": {
+          "title": "Seq",
+          "type": "integer"
+        },
+        "turn": {
+          "title": "Turn",
+          "type": "integer"
+        },
+        "type": {
+          "const": "finish_checked",
+          "default": "finish_checked",
+          "title": "Type",
+          "type": "string"
+        },
+        "unfinished_steps": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Unfinished Steps",
+          "type": "array"
+        }
+      },
+      "required": [
+        "type",
+        "run_id",
+        "seq",
+        "elapsed_ms",
+        "turn",
+        "passed",
+        "unfinished_steps",
+        "missing_tools",
+        "action",
+        "duration_ms"
+      ],
+      "title": "FinishChecked",
+      "type": "object"
+    },
+    "FinishConfig-Input": {
+      "additionalProperties": false,
+      "properties": {
+        "max_send_backs": {
+          "default": 2,
+          "maximum": 5,
+          "minimum": 0,
+          "title": "Max Send Backs",
+          "type": "integer"
+        },
+        "require_plan_done": {
+          "default": false,
+          "title": "Require Plan Done",
+          "type": "boolean"
+        },
+        "require_tools": {
+          "items": {
+            "pattern": "^[a-zA-Z0-9_-]{1,64}$",
+            "type": "string"
+          },
+          "maxItems": 5,
+          "title": "Require Tools",
+          "type": "array"
+        }
+      },
+      "title": "FinishConfig",
+      "type": "object"
+    },
+    "FinishConfig-Output": {
+      "additionalProperties": false,
+      "properties": {
+        "max_send_backs": {
+          "default": 2,
+          "maximum": 5,
+          "minimum": 0,
+          "title": "Max Send Backs",
+          "type": "integer"
+        },
+        "require_plan_done": {
+          "default": false,
+          "title": "Require Plan Done",
+          "type": "boolean"
+        },
+        "require_tools": {
+          "items": {
+            "pattern": "^[a-zA-Z0-9_-]{1,64}$",
+            "type": "string"
+          },
+          "maxItems": 5,
+          "title": "Require Tools",
+          "type": "array"
+        }
+      },
+      "required": [
+        "require_plan_done",
+        "require_tools",
+        "max_send_backs"
+      ],
+      "title": "FinishConfig",
+      "type": "object"
+    },
+    "HarnessDefinition-Input": {
+      "additionalProperties": false,
+      "description": "Versioned description of a harness and its behavior.",
+      "properties": {
+        "cache": {
+          "$ref": "#/$defs/AnswerCacheConfig-Input"
+        },
+        "context": {
+          "$ref": "#/$defs/ContextConfig-Input"
+        },
+        "description": {
+          "default": "",
+          "maxLength": 500,
+          "title": "Description",
+          "type": "string"
+        },
+        "finish": {
+          "$ref": "#/$defs/FinishConfig-Input"
+        },
+        "id": {
+          "pattern": "^[a-z0-9][a-z0-9-]{0,62}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "loop": {
+          "$ref": "#/$defs/LoopConfig-Input"
+        },
+        "model": {
+          "$ref": "#/$defs/ModelConfig-Input"
+        },
+        "name": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "permissions": {
+          "$ref": "#/$defs/PermissionsConfig-Input"
+        },
+        "plan": {
+          "$ref": "#/$defs/PlanConfig-Input"
+        },
+        "retrieval": {
+          "$ref": "#/$defs/RetrievalConfig-Input"
+        },
+        "schema_version": {
+          "const": 1,
+          "default": 1,
+          "title": "Schema Version",
+          "type": "integer"
+        },
+        "skills": {
+          "$ref": "#/$defs/SkillsConfig-Input"
+        },
+        "sub_agents": {
+          "$ref": "#/$defs/SubAgentsConfig-Input"
+        },
+        "tools": {
+          "$ref": "#/$defs/ToolsConfig-Input"
+        },
+        "voice": {
+          "$ref": "#/$defs/VoiceConfig-Input"
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ],
+      "title": "HarnessDefinition",
+      "type": "object"
+    },
+    "HarnessDefinition-Output": {
+      "additionalProperties": false,
+      "description": "Versioned description of a harness and its behavior.",
+      "properties": {
+        "cache": {
+          "$ref": "#/$defs/AnswerCacheConfig-Output"
+        },
+        "context": {
+          "$ref": "#/$defs/ContextConfig-Output"
+        },
+        "description": {
+          "default": "",
+          "maxLength": 500,
+          "title": "Description",
+          "type": "string"
+        },
+        "finish": {
+          "$ref": "#/$defs/FinishConfig-Output"
+        },
+        "id": {
+          "pattern": "^[a-z0-9][a-z0-9-]{0,62}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "loop": {
+          "$ref": "#/$defs/LoopConfig-Output"
+        },
+        "model": {
+          "$ref": "#/$defs/ModelConfig-Output"
+        },
+        "name": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "permissions": {
+          "$ref": "#/$defs/PermissionsConfig-Output"
+        },
+        "plan": {
+          "$ref": "#/$defs/PlanConfig-Output"
+        },
+        "retrieval": {
+          "$ref": "#/$defs/RetrievalConfig-Output"
+        },
+        "schema_version": {
+          "const": 1,
+          "default": 1,
+          "title": "Schema Version",
+          "type": "integer"
+        },
+        "skills": {
+          "$ref": "#/$defs/SkillsConfig-Output"
+        },
+        "sub_agents": {
+          "$ref": "#/$defs/SubAgentsConfig-Output"
+        },
+        "tools": {
+          "$ref": "#/$defs/ToolsConfig-Output"
+        },
+        "voice": {
+          "$ref": "#/$defs/VoiceConfig-Output"
+        }
+      },
+      "required": [
+        "schema_version",
+        "id",
+        "name",
+        "description",
+        "context",
+        "model",
+        "tools",
+        "plan",
+        "sub_agents",
+        "finish",
+        "skills",
+        "permissions",
+        "loop",
+        "retrieval",
+        "cache",
+        "voice"
+      ],
+      "title": "HarnessDefinition",
+      "type": "object"
+    },
+    "Heard": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "duration_ms": {
+          "maximum": 120000,
+          "minimum": 0,
+          "title": "Duration Ms",
+          "type": "integer"
+        },
+        "source": {
+          "$ref": "#/$defs/SpeechSource"
+        }
+      },
+      "required": [
+        "confidence",
+        "duration_ms",
+        "source"
+      ],
+      "title": "Heard",
+      "type": "object"
+    },
+    "Hello": {
+      "additionalProperties": false,
+      "description": "Identify the session and advertise its limits.",
+      "properties": {
+        "embeddings": {
+          "enum": [
+            "openai",
+            "local"
+          ],
+          "title": "Embeddings",
+          "type": "string"
+        },
+        "live_available": {
+          "title": "Live Available",
+          "type": "boolean"
+        },
+        "live_model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Live Model"
+        },
+        "max_message_bytes": {
+          "title": "Max Message Bytes",
+          "type": "integer"
+        },
+        "permission_seconds": {
+          "title": "Permission Seconds",
+          "type": "number"
+        },
+        "runs_left": {
+          "title": "Runs Left",
+          "type": "integer"
+        },
+        "session_id": {
+          "title": "Session Id",
+          "type": "string"
+        },
+        "speech_available": {
+          "title": "Speech Available",
+          "type": "boolean"
+        },
+        "type": {
+          "const": "hello",
+          "default": "hello",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "session_id",
+        "runs_left",
+        "permission_seconds",
+        "max_message_bytes",
+        "live_available",
+        "live_model",
+        "speech_available",
+        "embeddings"
+      ],
+      "title": "Hello",
+      "type": "object"
+    },
+    "Hook-Input": {
+      "discriminator": {
+        "mapping": {
+          "block": "#/$defs/BlockHook-Input",
+          "log": "#/$defs/LogHook-Input",
+          "redact": "#/$defs/RedactHook-Input"
+        },
+        "propertyName": "type"
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/LogHook-Input"
+        },
+        {
+          "$ref": "#/$defs/BlockHook-Input"
+        },
+        {
+          "$ref": "#/$defs/RedactHook-Input"
+        }
+      ]
+    },
+    "Hook-Output": {
+      "discriminator": {
+        "mapping": {
+          "block": "#/$defs/BlockHook-Output",
+          "log": "#/$defs/LogHook-Output",
+          "redact": "#/$defs/RedactHook-Output"
+        },
+        "propertyName": "type"
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/LogHook-Output"
+        },
+        {
+          "$ref": "#/$defs/BlockHook-Output"
+        },
+        {
+          "$ref": "#/$defs/RedactHook-Output"
+        }
+      ]
+    },
+    "HookRan": {
+      "additionalProperties": false,
+      "description": "Identify a hook and its effect on the call or result.",
+      "properties": {
+        "duration_ms": {
+          "title": "Duration Ms",
+          "type": "integer"
+        },
+        "elapsed_ms": {
+          "title": "Elapsed Ms",
+          "type": "integer"
+        },
+        "hook_index": {
+          "title": "Hook Index",
+          "type": "integer"
+        },
+        "hook_type": {
+          "enum": [
+            "log",
+            "block",
+            "redact"
+          ],
+          "title": "Hook Type",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "outcome": {
+          "enum": [
+            "logged",
+            "passed",
+            "blocked",
+            "redacted",
+            "unchanged",
+            "failed"
+          ],
+          "title": "Outcome",
+          "type": "string"
+        },
+        "replacements": {
+          "default": 0,
+          "title": "Replacements",
+          "type": "integer"
+        },
+        "result": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ToolResultBlock"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "seq": {
+          "title": "Seq",
+          "type": "integer"
+        },
+        "tool_name": {
+          "title": "Tool Name",
+          "type": "string"
+        },
+        "tool_use_id": {
+          "title": "Tool Use Id",
+          "type": "string"
+        },
+        "turn": {
+          "title": "Turn",
+          "type": "integer"
+        },
+        "type": {
+          "const": "hook_ran",
+          "default": "hook_ran",
+          "title": "Type",
+          "type": "string"
+        },
+        "when": {
+          "enum": [
+            "before_tool",
+            "after_tool"
+          ],
+          "title": "When",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "run_id",
+        "seq",
+        "elapsed_ms",
+        "turn",
+        "tool_use_id",
+        "tool_name",
+        "hook_index",
+        "hook_type",
+        "when",
+        "outcome",
+        "message",
+        "replacements",
+        "result",
+        "duration_ms"
+      ],
+      "title": "HookRan",
+      "type": "object"
+    },
+    "InstructionFile": {
+      "additionalProperties": false,
+      "properties": {
+        "characters": {
+          "title": "Characters",
+          "type": "integer"
+        },
+        "found": {
+          "title": "Found",
+          "type": "boolean"
+        },
+        "path": {
+          "$ref": "#/$defs/InstructionPath"
+        },
+        "truncated": {
+          "title": "Truncated",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "path",
+        "found",
+        "characters",
+        "truncated"
+      ],
+      "title": "InstructionFile",
+      "type": "object"
+    },
+    "InstructionPath": {
+      "maxLength": 120,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9._/-]+$",
+      "type": "string"
+    },
+    "InstructionsLoaded": {
+      "additionalProperties": false,
+      "properties": {
+        "elapsed_ms": {
+          "title": "Elapsed Ms",
+          "type": "integer"
+        },
+        "files": {
+          "items": {
+            "$ref": "#/$defs/InstructionFile"
+          },
+          "title": "Files",
+          "type": "array"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "seq": {
+          "title": "Seq",
+          "type": "integer"
+        },
+        "type": {
+          "const": "instructions_loaded",
+          "default": "instructions_loaded",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "run_id",
+        "seq",
+        "elapsed_ms",
+        "files"
+      ],
+      "title": "InstructionsLoaded",
+      "type": "object"
+    },
+    "JsonValue": {},
+    "LiveHeard": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "duration_ms": {
+          "maximum": 120000,
+          "minimum": 0,
+          "title": "Duration Ms",
+          "type": "integer"
+        },
+        "source": {
+          "enum": [
+            "deepgram",
+            "browser",
+            "typed"
+          ],
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "confidence",
+        "duration_ms",
+        "source"
+      ],
+      "title": "LiveHeard",
+      "type": "object"
+    },
+    "LoadedInstruction": {
+      "additionalProperties": false,
+      "description": "Keep the visible prefix and original size so replay never needs the omitted text.",
+      "properties": {
+        "characters": {
+          "minimum": 0,
+          "title": "Characters",
+          "type": "integer"
+        },
+        "path": {
+          "$ref": "#/$defs/InstructionPath"
+        },
+        "text": {
+          "anyOf": [
+            {
+              "maxLength": 8000,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Text"
+        }
+      },
+      "required": [
+        "path",
+        "text",
+        "characters"
+      ],
+      "title": "LoadedInstruction",
+      "type": "object"
+    },
+    "LogHook-Input": {
+      "additionalProperties": false,
+      "description": "Emit a message before or after a matching tool runs.",
+      "properties": {
+        "message": {
+          "default": "",
+          "maxLength": 200,
+          "title": "Message",
+          "type": "string"
+        },
+        "tool": {
+          "default": "*",
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Tool",
+          "type": "string"
+        },
+        "type": {
+          "const": "log",
+          "default": "log",
+          "title": "Type",
+          "type": "string"
+        },
+        "when": {
+          "enum": [
+            "before_tool",
+            "after_tool"
+          ],
+          "title": "When",
+          "type": "string"
+        }
+      },
+      "required": [
+        "when"
+      ],
+      "title": "LogHook",
+      "type": "object"
+    },
+    "LogHook-Output": {
+      "additionalProperties": false,
+      "description": "Emit a message before or after a matching tool runs.",
+      "properties": {
+        "message": {
+          "default": "",
+          "maxLength": 200,
+          "title": "Message",
+          "type": "string"
+        },
+        "tool": {
+          "default": "*",
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Tool",
+          "type": "string"
+        },
+        "type": {
+          "const": "log",
+          "default": "log",
+          "title": "Type",
+          "type": "string"
+        },
+        "when": {
+          "enum": [
+            "before_tool",
+            "after_tool"
+          ],
+          "title": "When",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "when",
+        "tool",
+        "message"
+      ],
+      "title": "LogHook",
+      "type": "object"
+    },
+    "LoopChecked": {
+      "additionalProperties": false,
+      "description": "Explain why the loop will continue or finish.",
+      "properties": {
+        "decision": {
+          "enum": [
+            "continue",
+            "stop"
+          ],
+          "title": "Decision",
+          "type": "string"
+        },
+        "duration_ms": {
+          "title": "Duration Ms",
+          "type": "integer"
+        },
+        "elapsed_ms": {
+          "title": "Elapsed Ms",
+          "type": "integer"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RunStatus"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "seq": {
+          "title": "Seq",
+          "type": "integer"
+        },
+        "total_tokens": {
+          "title": "Total Tokens",
+          "type": "integer"
+        },
+        "turn": {
+          "title": "Turn",
+          "type": "integer"
+        },
+        "type": {
+          "const": "loop_checked",
+          "default": "loop_checked",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "run_id",
+        "seq",
+        "elapsed_ms",
+        "turn",
+        "decision",
+        "reason",
+        "total_tokens",
+        "duration_ms"
+      ],
+      "title": "LoopChecked",
+      "type": "object"
+    },
+    "LoopConfig-Input": {
+      "additionalProperties": false,
+      "description": "Run-wide limits checked after a tool turn.",
+      "properties": {
+        "max_turns": {
+          "default": 8,
+          "maximum": 100,
+          "minimum": 1,
+          "title": "Max Turns",
+          "type": "integer"
+        },
+        "token_budget": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Token Budget"
+        }
+      },
+      "title": "LoopConfig",
+      "type": "object"
+    },
+    "LoopConfig-Output": {
+      "additionalProperties": false,
+      "description": "Run-wide limits checked after a tool turn.",
+      "properties": {
+        "max_turns": {
+          "default": 8,
+          "maximum": 100,
+          "minimum": 1,
+          "title": "Max Turns",
+          "type": "integer"
+        },
+        "token_budget": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Token Budget"
+        }
+      },
+      "required": [
+        "max_turns",
+        "token_budget"
+      ],
+      "title": "LoopConfig",
+      "type": "object"
+    },
+    "MatchKind": {
+      "enum": [
+        "exact",
+        "semantic"
+      ],
+      "type": "string"
+    },
+    "Message": {
+      "additionalProperties": false,
+      "description": "An ordered set of content blocks from one participant.",
+      "properties": {
+        "content": {
+          "items": {
+            "$ref": "#/$defs/ContentBlock"
+          },
+          "title": "Content",
+          "type": "array"
+        },
+        "role": {
+          "enum": [
+            "user",
+            "assistant"
+          ],
+          "title": "Role",
+          "type": "string"
+        }
+      },
+      "required": [
+        "role",
+        "content"
+      ],
+      "title": "Message",
+      "type": "object"
+    },
+    "ModelCalled": {
+      "additionalProperties": false,
+      "description": "Record an adapter response and the usage charged for this call.",
+      "properties": {
+        "duration_ms": {
+          "title": "Duration Ms",
+          "type": "integer"
+        },
+        "elapsed_ms": {
+          "title": "Elapsed Ms",
+          "type": "integer"
+        },
+        "model": {
+          "title": "Model",
+          "type": "string"
+        },
+        "prefix": {
+          "$ref": "#/$defs/PrefixReport"
+        },
+        "response": {
+          "$ref": "#/$defs/ModelResponse"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "seq": {
+          "title": "Seq",
+          "type": "integer"
+        },
+        "turn": {
+          "title": "Turn",
+          "type": "integer"
+        },
+        "type": {
+          "const": "model_called",
+          "default": "model_called",
+          "title": "Type",
+          "type": "string"
+        },
+        "usage": {
+          "$ref": "#/$defs/Usage"
+        },
+        "usage_estimated": {
+          "title": "Usage Estimated",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "type",
+        "run_id",
+        "seq",
+        "elapsed_ms",
+        "turn",
+        "model",
+        "prefix",
+        "response",
+        "usage",
+        "usage_estimated",
+        "duration_ms"
+      ],
+      "title": "ModelCalled",
+      "type": "object"
+    },
+    "ModelConfig-Input": {
+      "additionalProperties": false,
+      "description": "Model selection and per-call output limit.",
+      "properties": {
+        "adapter": {
+          "default": "scripted",
+          "enum": [
+            "scripted",
+            "hosted",
+            "own_key"
+          ],
+          "title": "Adapter",
+          "type": "string"
+        },
+        "cache_prompt": {
+          "default": false,
+          "title": "Cache Prompt",
+          "type": "boolean"
+        },
+        "max_output_tokens": {
+          "default": 1024,
+          "maximum": 128000,
+          "minimum": 1,
+          "title": "Max Output Tokens",
+          "type": "integer"
+        }
+      },
+      "title": "ModelConfig",
+      "type": "object"
+    },
+    "ModelConfig-Output": {
+      "additionalProperties": false,
+      "description": "Model selection and per-call output limit.",
+      "properties": {
+        "adapter": {
+          "default": "scripted",
+          "enum": [
+            "scripted",
+            "hosted",
+            "own_key"
+          ],
+          "title": "Adapter",
+          "type": "string"
+        },
+        "cache_prompt": {
+          "default": false,
+          "title": "Cache Prompt",
+          "type": "boolean"
+        },
+        "max_output_tokens": {
+          "default": 1024,
+          "maximum": 128000,
+          "minimum": 1,
+          "title": "Max Output Tokens",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "cache_prompt",
+        "adapter",
+        "max_output_tokens"
+      ],
+      "title": "ModelConfig",
+      "type": "object"
+    },
+    "ModelFailed": {
+      "additionalProperties": false,
+      "description": "Record an adapter exception ending the run.",
+      "properties": {
+        "duration_ms": {
+          "title": "Duration Ms",
+          "type": "integer"
+        },
+        "elapsed_ms": {
+          "title": "Elapsed Ms",
+          "type": "integer"
+        },
+        "error": {
+          "title": "Error",
+          "type": "string"
+        },
+        "model": {
+          "title": "Model",
+          "type": "string"
+        },
+        "prefix": {
+          "$ref": "#/$defs/PrefixReport"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "seq": {
+          "title": "Seq",
+          "type": "integer"
+        },
+        "turn": {
+          "title": "Turn",
+          "type": "integer"
+        },
+        "type": {
+          "const": "model_failed",
+          "default": "model_failed",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "run_id",
+        "seq",
+        "elapsed_ms",
+        "turn",
+        "model",
+        "prefix",
+        "error",
+        "duration_ms"
+      ],
+      "title": "ModelFailed",
+      "type": "object"
+    },
+    "ModelResponse": {
+      "additionalProperties": false,
+      "description": "Assistant content, the reason generation ended, and optional measured usage.",
+      "properties": {
+        "content": {
+          "items": {
+            "$ref": "#/$defs/_ResponseBlock"
+          },
+          "title": "Content",
+          "type": "array"
+        },
+        "stop_reason": {
+          "$ref": "#/$defs/StopReason"
+        },
+        "usage": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Usage"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "content",
+        "stop_reason",
+        "usage"
+      ],
+      "title": "ModelResponse",
+      "type": "object"
+    },
+    "NodeKind": {
+      "enum": [
+        "listen",
+        "cache",
+        "retrieve",
+        "check_answer",
+        "speak",
+        "compaction",
+        "build_context",
+        "call_model",
+        "route_tool",
+        "permission_gate",
+        "hook",
+        "run_tool",
+        "truncate_result",
+        "loop_control"
+      ],
+      "type": "string"
+    },
+    "NodeStarted": {
+      "additionalProperties": false,
+      "description": "Mark the start of one node's work.",
+      "properties": {
+        "elapsed_ms": {
+          "title": "Elapsed Ms",
+          "type": "integer"
+        },
+        "node": {
+          "$ref": "#/$defs/NodeKind"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "seq": {
+          "title": "Seq",
+          "type": "integer"
+        },
+        "tool_use_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tool Use Id"
+        },
+        "turn": {
+          "title": "Turn",
+          "type": "integer"
+        },
+        "type": {
+          "const": "node_started",
+          "default": "node_started",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "run_id",
+        "seq",
+        "elapsed_ms",
+        "node",
+        "turn",
+        "tool_use_id"
+      ],
+      "title": "NodeStarted",
+      "type": "object"
+    },
+    "Outcome": {
+      "enum": [
+        "finished",
+        "stopped",
+        "timed_out",
+        "failed"
+      ],
+      "type": "string"
+    },
+    "Permission": {
+      "additionalProperties": false,
+      "description": "Answer one outstanding permission request.",
+      "properties": {
+        "allow": {
+          "title": "Allow",
+          "type": "boolean"
+        },
+        "tool_use_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Tool Use Id",
+          "type": "string"
+        },
+        "type": {
+          "const": "permission",
+          "default": "permission",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "tool_use_id",
+        "allow"
+      ],
+      "title": "Permission",
+      "type": "object"
+    },
+    "PermissionDecided": {
+      "additionalProperties": false,
+      "description": "Record the permission decision and who supplied it.",
+      "properties": {
+        "decision": {
+          "enum": [
+            "allow",
+            "deny"
+          ],
+          "title": "Decision",
+          "type": "string"
+        },
+        "duration_ms": {
+          "title": "Duration Ms",
+          "type": "integer"
+        },
+        "elapsed_ms": {
+          "title": "Elapsed Ms",
+          "type": "integer"
+        },
+        "rule_index": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rule Index"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "seq": {
+          "title": "Seq",
+          "type": "integer"
+        },
+        "source": {
+          "enum": [
+            "default",
+            "rule",
+            "user",
+            "no_resolver"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "tool_name": {
+          "title": "Tool Name",
+          "type": "string"
+        },
+        "tool_use_id": {
+          "title": "Tool Use Id",
+          "type": "string"
+        },
+        "turn": {
+          "title": "Turn",
+          "type": "integer"
+        },
+        "type": {
+          "const": "permission_decided",
+          "default": "permission_decided",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "run_id",
+        "seq",
+        "elapsed_ms",
+        "turn",
+        "tool_use_id",
+        "tool_name",
+        "decision",
+        "source",
+        "rule_index",
+        "duration_ms"
+      ],
+      "title": "PermissionDecided",
+      "type": "object"
+    },
+    "PermissionRequested": {
+      "additionalProperties": false,
+      "description": "Expose the call awaiting a resolver's decision.",
+      "properties": {
+        "elapsed_ms": {
+          "title": "Elapsed Ms",
+          "type": "integer"
+        },
+        "input": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Input",
+          "type": "object"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "seq": {
+          "title": "Seq",
+          "type": "integer"
+        },
+        "tool_name": {
+          "title": "Tool Name",
+          "type": "string"
+        },
+        "tool_use_id": {
+          "title": "Tool Use Id",
+          "type": "string"
+        },
+        "turn": {
+          "title": "Turn",
+          "type": "integer"
+        },
+        "type": {
+          "const": "permission_requested",
+          "default": "permission_requested",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "run_id",
+        "seq",
+        "elapsed_ms",
+        "turn",
+        "tool_use_id",
+        "tool_name",
+        "input"
+      ],
+      "title": "PermissionRequested",
+      "type": "object"
+    },
+    "PermissionRule-Input": {
+      "additionalProperties": false,
+      "description": "A decision for calls matching a tool and optional input pattern.",
+      "properties": {
+        "decision": {
+          "enum": [
+            "allow",
+            "ask",
+            "deny"
+          ],
+          "title": "Decision",
+          "type": "string"
+        },
+        "field": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Field"
+        },
+        "pattern": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pattern"
+        },
+        "tool": {
+          "default": "*",
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Tool",
+          "type": "string"
+        }
+      },
+      "required": [
+        "decision"
+      ],
+      "title": "PermissionRule",
+      "type": "object"
+    },
+    "PermissionRule-Output": {
+      "additionalProperties": false,
+      "description": "A decision for calls matching a tool and optional input pattern.",
+      "properties": {
+        "decision": {
+          "enum": [
+            "allow",
+            "ask",
+            "deny"
+          ],
+          "title": "Decision",
+          "type": "string"
+        },
+        "field": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Field"
+        },
+        "pattern": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pattern"
+        },
+        "tool": {
+          "default": "*",
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Tool",
+          "type": "string"
+        }
+      },
+      "required": [
+        "tool",
+        "field",
+        "pattern",
+        "decision"
+      ],
+      "title": "PermissionRule",
+      "type": "object"
+    },
+    "PermissionsConfig-Input": {
+      "additionalProperties": false,
+      "description": "Default policy for calls to enabled tools.",
+      "properties": {
+        "default": {
+          "default": "allow",
+          "enum": [
+            "allow",
+            "ask",
+            "deny"
+          ],
+          "title": "Default",
+          "type": "string"
+        },
+        "rules": {
+          "items": {
+            "$ref": "#/$defs/PermissionRule-Input"
+          },
+          "maxItems": 50,
+          "title": "Rules",
+          "type": "array"
+        }
+      },
+      "title": "PermissionsConfig",
+      "type": "object"
+    },
+    "PermissionsConfig-Output": {
+      "additionalProperties": false,
+      "description": "Default policy for calls to enabled tools.",
+      "properties": {
+        "default": {
+          "default": "allow",
+          "enum": [
+            "allow",
+            "ask",
+            "deny"
+          ],
+          "title": "Default",
+          "type": "string"
+        },
+        "rules": {
+          "items": {
+            "$ref": "#/$defs/PermissionRule-Output"
+          },
+          "maxItems": 50,
+          "title": "Rules",
+          "type": "array"
+        }
+      },
+      "required": [
+        "default",
+        "rules"
+      ],
+      "title": "PermissionsConfig",
+      "type": "object"
+    },
+    "PlanConfig-Input": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "default": false,
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "max_steps": {
+          "default": 12,
+          "maximum": 30,
+          "minimum": 1,
+          "title": "Max Steps",
+          "type": "integer"
+        }
+      },
+      "title": "PlanConfig",
+      "type": "object"
+    },
+    "PlanConfig-Output": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "default": false,
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "max_steps": {
+          "default": 12,
+          "maximum": 30,
+          "minimum": 1,
+          "title": "Max Steps",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "enabled",
+        "max_steps"
+      ],
+      "title": "PlanConfig",
+      "type": "object"
+    },
+    "PlanStep": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "pending",
+            "in_progress",
+            "completed"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "step": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Step",
+          "type": "string"
+        }
+      },
+      "required": [
+        "step",
+        "status"
+      ],
+      "title": "PlanStep",
+      "type": "object"
+    },
+    "PlanUpdated": {
+      "additionalProperties": false,
+      "properties": {
+        "elapsed_ms": {
+          "title": "Elapsed Ms",
+          "type": "integer"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "seq": {
+          "title": "Seq",
+          "type": "integer"
+        },
+        "steps": {
+          "items": {
+            "$ref": "#/$defs/PlanStep"
+          },
+          "title": "Steps",
+          "type": "array"
+        },
+        "tool_use_id": {
+          "title": "Tool Use Id",
+          "type": "string"
+        },
+        "turn": {
+          "title": "Turn",
+          "type": "integer"
+        },
+        "type": {
+          "const": "plan_updated",
+          "default": "plan_updated",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "run_id",
+        "seq",
+        "elapsed_ms",
+        "turn",
+        "tool_use_id",
+        "steps"
+      ],
+      "title": "PlanUpdated",
+      "type": "object"
+    },
+    "PrefixReport": {
+      "additionalProperties": false,
+      "description": "Estimated model-visible tokens shared with the previous request in this run.",
+      "properties": {
+        "broken_by": {
+          "anyOf": [
+            {
+              "enum": [
+                "tools",
+                "system",
+                "history"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Broken By"
+        },
+        "reused_tokens": {
+          "default": 0,
+          "title": "Reused Tokens",
+          "type": "integer"
+        },
+        "total_tokens": {
+          "default": 0,
+          "title": "Total Tokens",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "total_tokens",
+        "reused_tokens",
+        "broken_by"
+      ],
+      "title": "PrefixReport",
+      "type": "object"
+    },
+    "ProviderBlock": {
+      "additionalProperties": false,
+      "description": "Opaque provider data carried through the conversation.",
+      "properties": {
+        "data": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Data",
+          "type": "object"
+        },
+        "provider": {
+          "title": "Provider",
+          "type": "string"
+        },
+        "type": {
+          "const": "provider",
+          "default": "provider",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "provider",
+        "data"
+      ],
+      "title": "ProviderBlock",
+      "type": "object"
+    },
+    "Recording": {
+      "additionalProperties": false,
+      "description": "Versioned initial conditions and observed events for a run.",
+      "properties": {
+        "definition": {
+          "$ref": "#/$defs/HarnessDefinition-Output"
+        },
+        "events": {
+          "items": {
+            "$ref": "#/$defs/Event"
+          },
+          "title": "Events",
+          "type": "array"
+        },
+        "format_version": {
+          "const": 1,
+          "default": 1,
+          "title": "Format Version",
+          "type": "integer"
+        },
+        "heard": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Heard"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "history": {
+          "items": {
+            "$ref": "#/$defs/Message"
+          },
+          "title": "History",
+          "type": "array"
+        },
+        "instructions": {
+          "items": {
+            "$ref": "#/$defs/LoadedInstruction"
+          },
+          "maxItems": 5,
+          "title": "Instructions",
+          "type": "array"
+        },
+        "question": {
+          "title": "Question",
+          "type": "string"
+        },
+        "retrieval": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RetrievalResult"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "skills": {
+          "items": {
+            "$ref": "#/$defs/Skill"
+          },
+          "maxItems": 20,
+          "title": "Skills",
+          "type": "array"
+        }
+      },
+      "required": [
+        "format_version",
+        "definition",
+        "question",
+        "history",
+        "instructions",
+        "skills",
+        "retrieval",
+        "heard",
+        "events"
+      ],
+      "title": "Recording",
+      "type": "object"
+    },
+    "RedactHook-Input": {
+      "additionalProperties": false,
+      "description": "Replace literal terms and detected values in a tool result.",
+      "properties": {
+        "detect": {
+          "items": {
+            "$ref": "#/$defs/_Detector"
+          },
+          "title": "Detect",
+          "type": "array"
+        },
+        "replacement": {
+          "default": "[redacted]",
+          "maxLength": 50,
+          "title": "Replacement",
+          "type": "string"
+        },
+        "terms": {
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 50,
+          "title": "Terms",
+          "type": "array"
+        },
+        "tool": {
+          "default": "*",
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Tool",
+          "type": "string"
+        },
+        "type": {
+          "const": "redact",
+          "default": "redact",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "title": "RedactHook",
+      "type": "object"
+    },
+    "RedactHook-Output": {
+      "additionalProperties": false,
+      "description": "Replace literal terms and detected values in a tool result.",
+      "properties": {
+        "detect": {
+          "items": {
+            "$ref": "#/$defs/_Detector"
+          },
+          "title": "Detect",
+          "type": "array"
+        },
+        "replacement": {
+          "default": "[redacted]",
+          "maxLength": 50,
+          "title": "Replacement",
+          "type": "string"
+        },
+        "terms": {
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 50,
+          "title": "Terms",
+          "type": "array"
+        },
+        "tool": {
+          "default": "*",
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Tool",
+          "type": "string"
+        },
+        "type": {
+          "const": "redact",
+          "default": "redact",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "tool",
+        "terms",
+        "detect",
+        "replacement"
+      ],
+      "title": "RedactHook",
+      "type": "object"
+    },
+    "Rejection": {
+      "anyOf": [
+        {
+          "const": "below_threshold",
+          "type": "string"
+        },
+        {
+          "$ref": "#/$defs/DetailMismatch"
+        }
+      ]
+    },
+    "Reset": {
+      "additionalProperties": false,
+      "description": "Start a fresh live conversation.",
+      "properties": {
+        "type": {
+          "const": "reset",
+          "default": "reset",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "title": "Reset",
+      "type": "object"
+    },
+    "ResetDone": {
+      "additionalProperties": false,
+      "description": "Confirm the live conversation has been cleared.",
+      "properties": {
+        "type": {
+          "const": "reset_done",
+          "default": "reset_done",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "title": "ResetDone",
+      "type": "object"
+    },
+    "RetrievalConfig-Input": {
+      "additionalProperties": false,
+      "description": "Search and citation policy for the current question.",
+      "properties": {
+        "enabled": {
+          "default": false,
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "keep": {
+          "default": 4,
+          "maximum": 20,
+          "minimum": 1,
+          "title": "Keep",
+          "type": "integer"
+        },
+        "min_score": {
+          "default": 0.0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Min Score",
+          "type": "number"
+        },
+        "mode": {
+          "default": "hybrid",
+          "enum": [
+            "keyword",
+            "vector",
+            "hybrid"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "on_ungrounded": {
+          "default": "retry",
+          "enum": [
+            "flag",
+            "retry"
+          ],
+          "title": "On Ungrounded",
+          "type": "string"
+        },
+        "require_citations": {
+          "default": true,
+          "title": "Require Citations",
+          "type": "boolean"
+        },
+        "rerank": {
+          "default": true,
+          "title": "Rerank",
+          "type": "boolean"
+        },
+        "rewrite": {
+          "default": true,
+          "title": "Rewrite",
+          "type": "boolean"
+        },
+        "top_k": {
+          "default": 8,
+          "maximum": 50,
+          "minimum": 1,
+          "title": "Top K",
+          "type": "integer"
+        }
+      },
+      "title": "RetrievalConfig",
+      "type": "object"
+    },
+    "RetrievalConfig-Output": {
+      "additionalProperties": false,
+      "description": "Search and citation policy for the current question.",
+      "properties": {
+        "enabled": {
+          "default": false,
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "keep": {
+          "default": 4,
+          "maximum": 20,
+          "minimum": 1,
+          "title": "Keep",
+          "type": "integer"
+        },
+        "min_score": {
+          "default": 0.0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Min Score",
+          "type": "number"
+        },
+        "mode": {
+          "default": "hybrid",
+          "enum": [
+            "keyword",
+            "vector",
+            "hybrid"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "on_ungrounded": {
+          "default": "retry",
+          "enum": [
+            "flag",
+            "retry"
+          ],
+          "title": "On Ungrounded",
+          "type": "string"
+        },
+        "require_citations": {
+          "default": true,
+          "title": "Require Citations",
+          "type": "boolean"
+        },
+        "rerank": {
+          "default": true,
+          "title": "Rerank",
+          "type": "boolean"
+        },
+        "rewrite": {
+          "default": true,
+          "title": "Rewrite",
+          "type": "boolean"
+        },
+        "top_k": {
+          "default": 8,
+          "maximum": 50,
+          "minimum": 1,
+          "title": "Top K",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "enabled",
+        "mode",
+        "rewrite",
+        "top_k",
+        "rerank",
+        "keep",
+        "min_score",
+        "require_citations",
+        "on_ungrounded"
+      ],
+      "title": "RetrievalConfig",
+      "type": "object"
+    },
+    "RetrievalResult": {
+      "additionalProperties": false,
+      "properties": {
+        "candidates": {
+          "maximum": 1000000,
+          "minimum": 0,
+          "title": "Candidates",
+          "type": "integer"
+        },
+        "dropped": {
+          "maximum": 1000000,
+          "minimum": 0,
+          "title": "Dropped",
+          "type": "integer"
+        },
+        "embedder": {
+          "anyOf": [
+            {
+              "maxLength": 120,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Embedder"
+        },
+        "mode_used": {
+          "$ref": "#/$defs/SearchMode"
+        },
+        "passages": {
+          "items": {
+            "$ref": "#/$defs/RetrievedPassage"
+          },
+          "maxItems": 20,
+          "title": "Passages",
+          "type": "array"
+        }
+      },
+      "required": [
+        "mode_used",
+        "embedder",
+        "candidates",
+        "passages",
+        "dropped"
+      ],
+      "title": "RetrievalResult",
+      "type": "object"
+    },
+    "RetrievedPassage": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z0-9][a-z0-9-]{0,62}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "keyword_rank": {
+          "anyOf": [
+            {
+              "maximum": 50,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Keyword Rank"
+        },
+        "number": {
+          "maximum": 20,
+          "minimum": 1,
+          "title": "Number",
+          "type": "integer"
+        },
+        "score": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Score",
+          "type": "number"
+        },
+        "source": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Source",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "vector_rank": {
+          "anyOf": [
+            {
+              "maximum": 50,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Vector Rank"
+        }
+      },
+      "required": [
+        "id",
+        "source",
+        "text",
+        "number",
+        "score",
+        "keyword_rank",
+        "vector_rank"
+      ],
+      "title": "RetrievedPassage",
+      "type": "object"
+    },
+    "Run": {
+      "additionalProperties": false,
+      "description": "Run a harness on a scripted example or a visitor's question.",
+      "properties": {
+        "definition": {
+          "$ref": "#/$defs/HarnessDefinition-Input"
+        },
+        "heard": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LiveHeard"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "mode": {
+          "enum": [
+            "scripted",
+            "live"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "question": {
+          "anyOf": [
+            {
+              "maxLength": 2000,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Question"
+        },
+        "scenario_id": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scenario Id"
+        },
+        "type": {
+          "const": "run",
+          "default": "run",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "mode",
+        "definition"
+      ],
+      "title": "Run",
+      "type": "object"
+    },
+    "RunEnded": {
+      "additionalProperties": false,
+      "description": "Report the last run's outcome and remaining session allowance.",
+      "properties": {
+        "history_messages": {
+          "title": "History Messages",
+          "type": "integer"
+        },
+        "outcome": {
+          "$ref": "#/$defs/Outcome"
+        },
+        "run_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Run Id"
+        },
+        "runs_left": {
+          "title": "Runs Left",
+          "type": "integer"
+        },
+        "type": {
+          "const": "run_ended",
+          "default": "run_ended",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "run_id",
+        "outcome",
+        "runs_left",
+        "history_messages"
+      ],
+      "title": "RunEnded",
+      "type": "object"
+    },
+    "RunFinished": {
+      "additionalProperties": false,
+      "description": "Report the final outcome and cumulative usage.",
+      "properties": {
+        "answer": {
+          "title": "Answer",
+          "type": "string"
+        },
+        "cached": {
+          "default": false,
+          "title": "Cached",
+          "type": "boolean"
+        },
+        "duration_ms": {
+          "title": "Duration Ms",
+          "type": "integer"
+        },
+        "elapsed_ms": {
+          "title": "Elapsed Ms",
+          "type": "integer"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Error"
+        },
+        "finish_passed": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Finish Passed"
+        },
+        "grounded": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Grounded"
+        },
+        "plan": {
+          "items": {
+            "$ref": "#/$defs/PlanStep"
+          },
+          "title": "Plan",
+          "type": "array"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "seq": {
+          "title": "Seq",
+          "type": "integer"
+        },
+        "spoken": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Spoken"
+        },
+        "status": {
+          "$ref": "#/$defs/RunStatus"
+        },
+        "turns": {
+          "title": "Turns",
+          "type": "integer"
+        },
+        "type": {
+          "const": "run_finished",
+          "default": "run_finished",
+          "title": "Type",
+          "type": "string"
+        },
+        "usage": {
+          "$ref": "#/$defs/Usage"
+        }
+      },
+      "required": [
+        "type",
+        "run_id",
+        "seq",
+        "elapsed_ms",
+        "status",
+        "answer",
+        "turns",
+        "usage",
+        "error",
+        "duration_ms",
+        "grounded",
+        "spoken",
+        "cached",
+        "plan",
+        "finish_passed"
+      ],
+      "title": "RunFinished",
+      "type": "object"
+    },
+    "RunStarted": {
+      "additionalProperties": false,
+      "description": "Identify the harness and the question that began this run.",
+      "properties": {
+        "elapsed_ms": {
+          "title": "Elapsed Ms",
+          "type": "integer"
+        },
+        "harness_id": {
+          "title": "Harness Id",
+          "type": "string"
+        },
+        "harness_name": {
+          "title": "Harness Name",
+          "type": "string"
+        },
+        "history_messages": {
+          "title": "History Messages",
+          "type": "integer"
+        },
+        "question": {
+          "title": "Question",
+          "type": "string"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "seq": {
+          "title": "Seq",
+          "type": "integer"
+        },
+        "type": {
+          "const": "run_started",
+          "default": "run_started",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "run_id",
+        "seq",
+        "elapsed_ms",
+        "harness_id",
+        "harness_name",
+        "question",
+        "history_messages"
+      ],
+      "title": "RunStarted",
+      "type": "object"
+    },
+    "RunStatus": {
+      "enum": [
+        "completed",
+        "max_output_tokens",
+        "refused",
+        "max_turns",
+        "token_budget",
+        "unknown_tool",
+        "model_error",
+        "unclear_speech"
+      ],
+      "type": "string"
+    },
+    "ScenarioSummary": {
+      "additionalProperties": false,
+      "description": "A scripted question a visitor can run, without its script.",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "preset_id": {
+          "title": "Preset Id",
+          "type": "string"
+        },
+        "question": {
+          "title": "Question",
+          "type": "string"
+        },
+        "shows": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Shows",
+          "type": "array"
+        },
+        "spoken": {
+          "title": "Spoken",
+          "type": "boolean"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "preset_id",
+        "title",
+        "question",
+        "shows",
+        "spoken"
+      ],
+      "title": "ScenarioSummary",
+      "type": "object"
+    },
+    "SearchMode": {
+      "enum": [
+        "keyword",
+        "vector",
+        "hybrid"
+      ],
+      "type": "string"
+    },
+    "ServerEnvelope": {
+      "description": "Carries the union of messages the server sends over the session connection.",
+      "properties": {
+        "message": {
+          "$ref": "#/$defs/ServerMessage"
+        }
+      },
+      "required": [
+        "message"
+      ],
+      "title": "ServerEnvelope",
+      "type": "object"
+    },
+    "ServerMessage": {
+      "discriminator": {
+        "mapping": {
+          "error": "#/$defs/ErrorMessage",
+          "event": "#/$defs/EventMessage",
+          "hello": "#/$defs/Hello",
+          "reset_done": "#/$defs/ResetDone",
+          "run_ended": "#/$defs/RunEnded"
+        },
+        "propertyName": "type"
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/Hello"
+        },
+        {
+          "$ref": "#/$defs/ResetDone"
+        },
+        {
+          "$ref": "#/$defs/EventMessage"
+        },
+        {
+          "$ref": "#/$defs/RunEnded"
+        },
+        {
+          "$ref": "#/$defs/ErrorMessage"
+        }
+      ]
+    },
+    "Skill": {
+      "additionalProperties": false,
+      "description": "Instructions registered by the application and read on demand.",
+      "properties": {
+        "description": {
+          "maxLength": 300,
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "instructions": {
+          "maxLength": 20000,
+          "minLength": 1,
+          "title": "Instructions",
+          "type": "string"
+        },
+        "name": {
+          "$ref": "#/$defs/SkillName"
+        }
+      },
+      "required": [
+        "name",
+        "description",
+        "instructions"
+      ],
+      "title": "Skill",
+      "type": "object"
+    },
+    "SkillName": {
+      "pattern": "^[a-z0-9][a-z0-9-]{0,39}$",
+      "type": "string"
+    },
+    "SkillSummary": {
+      "additionalProperties": false,
+      "description": "The skill index entry visible before running a harness.",
+      "properties": {
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "description"
+      ],
+      "title": "SkillSummary",
+      "type": "object"
+    },
+    "SkillsConfig-Input": {
+      "additionalProperties": false,
+      "description": "Ordered selection of registered skills to advertise.",
+      "properties": {
+        "enabled": {
+          "items": {
+            "$ref": "#/$defs/SkillName"
+          },
+          "maxItems": 20,
+          "title": "Enabled",
+          "type": "array"
+        }
+      },
+      "title": "SkillsConfig",
+      "type": "object"
+    },
+    "SkillsConfig-Output": {
+      "additionalProperties": false,
+      "description": "Ordered selection of registered skills to advertise.",
+      "properties": {
+        "enabled": {
+          "items": {
+            "$ref": "#/$defs/SkillName"
+          },
+          "maxItems": 20,
+          "title": "Enabled",
+          "type": "array"
+        }
+      },
+      "required": [
+        "enabled"
+      ],
+      "title": "SkillsConfig",
+      "type": "object"
+    },
+    "SpeechHeard": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence": {
+          "title": "Confidence",
+          "type": "number"
+        },
+        "duration_ms": {
+          "title": "Duration Ms",
+          "type": "integer"
+        },
+        "elapsed_ms": {
+          "title": "Elapsed Ms",
+          "type": "integer"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "seq": {
+          "title": "Seq",
+          "type": "integer"
+        },
+        "source": {
+          "$ref": "#/$defs/SpeechSource"
+        },
+        "transcript": {
+          "title": "Transcript",
+          "type": "string"
+        },
+        "type": {
+          "const": "speech_heard",
+          "default": "speech_heard",
+          "title": "Type",
+          "type": "string"
+        },
+        "understood": {
+          "title": "Understood",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "type",
+        "run_id",
+        "seq",
+        "elapsed_ms",
+        "transcript",
+        "confidence",
+        "duration_ms",
+        "source",
+        "understood"
+      ],
+      "title": "SpeechHeard",
+      "type": "object"
+    },
+    "SpeechSource": {
+      "enum": [
+        "deepgram",
+        "browser",
+        "typed",
+        "scripted"
+      ],
+      "type": "string"
+    },
+    "SpeechSpoken": {
+      "additionalProperties": false,
+      "properties": {
+        "elapsed_ms": {
+          "title": "Elapsed Ms",
+          "type": "integer"
+        },
+        "estimated_ms": {
+          "title": "Estimated Ms",
+          "type": "integer"
+        },
+        "kind": {
+          "enum": [
+            "filler",
+            "answer"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "seq": {
+          "title": "Seq",
+          "type": "integer"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "turn": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Turn"
+        },
+        "type": {
+          "const": "speech_spoken",
+          "default": "speech_spoken",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "run_id",
+        "seq",
+        "elapsed_ms",
+        "kind",
+        "turn",
+        "text",
+        "estimated_ms"
+      ],
+      "title": "SpeechSpoken",
+      "type": "object"
+    },
+    "Stop": {
+      "additionalProperties": false,
+      "description": "Cancel the current run.",
+      "properties": {
+        "type": {
+          "const": "stop",
+          "default": "stop",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "title": "Stop",
+      "type": "object"
+    },
+    "StopReason": {
+      "enum": [
+        "end_turn",
+        "tool_use",
+        "max_tokens",
+        "refusal"
+      ],
+      "type": "string"
+    },
+    "StoreReason": {
+      "enum": [
+        "stored",
+        "follow_up",
+        "not_completed",
+        "not_grounded",
+        "used_a_tool",
+        "too_long"
+      ],
+      "type": "string"
+    },
+    "SubAgent-Input": {
+      "additionalProperties": false,
+      "description": "One isolated task worker and its allowed tools.",
+      "properties": {
+        "description": {
+          "maxLength": 300,
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "max_turns": {
+          "default": 6,
+          "maximum": 30,
+          "minimum": 1,
+          "title": "Max Turns",
+          "type": "integer"
+        },
+        "name": {
+          "pattern": "^[a-z0-9][a-z0-9-]{0,39}$",
+          "title": "Name",
+          "type": "string"
+        },
+        "system_prompt": {
+          "default": "",
+          "maxLength": 8000,
+          "title": "System Prompt",
+          "type": "string"
+        },
+        "tools": {
+          "items": {
+            "pattern": "^[a-zA-Z0-9_-]{1,64}$",
+            "type": "string"
+          },
+          "maxItems": 30,
+          "title": "Tools",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "description",
+        "tools"
+      ],
+      "title": "SubAgent",
+      "type": "object"
+    },
+    "SubAgent-Output": {
+      "additionalProperties": false,
+      "description": "One isolated task worker and its allowed tools.",
+      "properties": {
+        "description": {
+          "maxLength": 300,
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "max_turns": {
+          "default": 6,
+          "maximum": 30,
+          "minimum": 1,
+          "title": "Max Turns",
+          "type": "integer"
+        },
+        "name": {
+          "pattern": "^[a-z0-9][a-z0-9-]{0,39}$",
+          "title": "Name",
+          "type": "string"
+        },
+        "system_prompt": {
+          "default": "",
+          "maxLength": 8000,
+          "title": "System Prompt",
+          "type": "string"
+        },
+        "tools": {
+          "items": {
+            "pattern": "^[a-zA-Z0-9_-]{1,64}$",
+            "type": "string"
+          },
+          "maxItems": 30,
+          "title": "Tools",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "description",
+        "system_prompt",
+        "tools",
+        "max_turns"
+      ],
+      "title": "SubAgent",
+      "type": "object"
+    },
+    "SubAgentEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "agent": {
+          "title": "Agent",
+          "type": "string"
+        },
+        "elapsed_ms": {
+          "title": "Elapsed Ms",
+          "type": "integer"
+        },
+        "event": {
+          "$ref": "#/$defs/ChildEvent"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "seq": {
+          "title": "Seq",
+          "type": "integer"
+        },
+        "tool_use_id": {
+          "title": "Tool Use Id",
+          "type": "string"
+        },
+        "turn": {
+          "title": "Turn",
+          "type": "integer"
+        },
+        "type": {
+          "const": "agent_event",
+          "default": "agent_event",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "run_id",
+        "seq",
+        "elapsed_ms",
+        "turn",
+        "tool_use_id",
+        "agent",
+        "event"
+      ],
+      "title": "SubAgentEvent",
+      "type": "object"
+    },
+    "SubAgentFinished": {
+      "additionalProperties": false,
+      "properties": {
+        "agent": {
+          "title": "Agent",
+          "type": "string"
+        },
+        "answer_chars": {
+          "title": "Answer Chars",
+          "type": "integer"
+        },
+        "changed": {
+          "title": "Changed",
+          "type": "boolean"
+        },
+        "duration_ms": {
+          "title": "Duration Ms",
+          "type": "integer"
+        },
+        "elapsed_ms": {
+          "title": "Elapsed Ms",
+          "type": "integer"
+        },
+        "peak_context_tokens": {
+          "title": "Peak Context Tokens",
+          "type": "integer"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "seq": {
+          "title": "Seq",
+          "type": "integer"
+        },
+        "status": {
+          "$ref": "#/$defs/RunStatus"
+        },
+        "tool_use_id": {
+          "title": "Tool Use Id",
+          "type": "string"
+        },
+        "turn": {
+          "title": "Turn",
+          "type": "integer"
+        },
+        "turns": {
+          "title": "Turns",
+          "type": "integer"
+        },
+        "type": {
+          "const": "agent_finished",
+          "default": "agent_finished",
+          "title": "Type",
+          "type": "string"
+        },
+        "usage": {
+          "$ref": "#/$defs/Usage"
+        }
+      },
+      "required": [
+        "type",
+        "run_id",
+        "seq",
+        "elapsed_ms",
+        "turn",
+        "tool_use_id",
+        "agent",
+        "status",
+        "turns",
+        "usage",
+        "peak_context_tokens",
+        "answer_chars",
+        "changed",
+        "duration_ms"
+      ],
+      "title": "SubAgentFinished",
+      "type": "object"
+    },
+    "SubAgentStarted": {
+      "additionalProperties": false,
+      "properties": {
+        "agent": {
+          "title": "Agent",
+          "type": "string"
+        },
+        "definition": {
+          "$ref": "#/$defs/HarnessDefinition-Output"
+        },
+        "elapsed_ms": {
+          "title": "Elapsed Ms",
+          "type": "integer"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "seq": {
+          "title": "Seq",
+          "type": "integer"
+        },
+        "task": {
+          "title": "Task",
+          "type": "string"
+        },
+        "tool_use_id": {
+          "title": "Tool Use Id",
+          "type": "string"
+        },
+        "turn": {
+          "title": "Turn",
+          "type": "integer"
+        },
+        "type": {
+          "const": "agent_started",
+          "default": "agent_started",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "run_id",
+        "seq",
+        "elapsed_ms",
+        "turn",
+        "tool_use_id",
+        "agent",
+        "task",
+        "definition"
+      ],
+      "title": "SubAgentStarted",
+      "type": "object"
+    },
+    "SubAgentsConfig-Input": {
+      "additionalProperties": false,
+      "properties": {
+        "max_runs": {
+          "default": 3,
+          "maximum": 10,
+          "minimum": 1,
+          "title": "Max Runs",
+          "type": "integer"
+        },
+        "offered": {
+          "items": {
+            "$ref": "#/$defs/SubAgent-Input"
+          },
+          "maxItems": 5,
+          "title": "Offered",
+          "type": "array"
+        }
+      },
+      "title": "SubAgentsConfig",
+      "type": "object"
+    },
+    "SubAgentsConfig-Output": {
+      "additionalProperties": false,
+      "properties": {
+        "max_runs": {
+          "default": 3,
+          "maximum": 10,
+          "minimum": 1,
+          "title": "Max Runs",
+          "type": "integer"
+        },
+        "offered": {
+          "items": {
+            "$ref": "#/$defs/SubAgent-Output"
+          },
+          "maxItems": 5,
+          "title": "Offered",
+          "type": "array"
+        }
+      },
+      "required": [
+        "offered",
+        "max_runs"
+      ],
+      "title": "SubAgentsConfig",
+      "type": "object"
+    },
+    "TextBlock": {
+      "additionalProperties": false,
+      "description": "Plain conversation text.",
+      "properties": {
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "type": {
+          "const": "text",
+          "default": "text",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "text"
+      ],
+      "title": "TextBlock",
+      "type": "object"
+    },
+    "ToolFinished": {
+      "additionalProperties": false,
+      "description": "Record the raw tool result before after-hooks and truncation.",
+      "properties": {
+        "duration_ms": {
+          "title": "Duration Ms",
+          "type": "integer"
+        },
+        "elapsed_ms": {
+          "title": "Elapsed Ms",
+          "type": "integer"
+        },
+        "result": {
+          "$ref": "#/$defs/ToolResultBlock"
+        },
+        "reused": {
+          "default": false,
+          "title": "Reused",
+          "type": "boolean"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "seq": {
+          "title": "Seq",
+          "type": "integer"
+        },
+        "tool_name": {
+          "title": "Tool Name",
+          "type": "string"
+        },
+        "tool_use_id": {
+          "title": "Tool Use Id",
+          "type": "string"
+        },
+        "turn": {
+          "title": "Turn",
+          "type": "integer"
+        },
+        "type": {
+          "const": "tool_finished",
+          "default": "tool_finished",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "run_id",
+        "seq",
+        "elapsed_ms",
+        "turn",
+        "tool_use_id",
+        "tool_name",
+        "result",
+        "reused",
+        "duration_ms"
+      ],
+      "title": "ToolFinished",
+      "type": "object"
+    },
+    "ToolKind": {
+      "enum": [
+        "function",
+        "api",
+        "mcp",
+        "skill",
+        "plan",
+        "agent"
+      ],
+      "type": "string"
+    },
+    "ToolResultBlock": {
+      "additionalProperties": false,
+      "description": "The result of one tool use, linked by ID.",
+      "properties": {
+        "content": {
+          "title": "Content",
+          "type": "string"
+        },
+        "is_error": {
+          "default": false,
+          "title": "Is Error",
+          "type": "boolean"
+        },
+        "tool_use_id": {
+          "title": "Tool Use Id",
+          "type": "string"
+        },
+        "type": {
+          "const": "tool_result",
+          "default": "tool_result",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "tool_use_id",
+        "content",
+        "is_error"
+      ],
+      "title": "ToolResultBlock",
+      "type": "object"
+    },
+    "ToolResultTruncated": {
+      "additionalProperties": false,
+      "description": "Report the visible prefix length and the result sent on to the model.",
+      "properties": {
+        "duration_ms": {
+          "title": "Duration Ms",
+          "type": "integer"
+        },
+        "elapsed_ms": {
+          "title": "Elapsed Ms",
+          "type": "integer"
+        },
+        "kept_chars": {
+          "title": "Kept Chars",
+          "type": "integer"
+        },
+        "original_chars": {
+          "title": "Original Chars",
+          "type": "integer"
+        },
+        "result": {
+          "$ref": "#/$defs/ToolResultBlock"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "seq": {
+          "title": "Seq",
+          "type": "integer"
+        },
+        "tool_name": {
+          "title": "Tool Name",
+          "type": "string"
+        },
+        "tool_use_id": {
+          "title": "Tool Use Id",
+          "type": "string"
+        },
+        "turn": {
+          "title": "Turn",
+          "type": "integer"
+        },
+        "type": {
+          "const": "tool_result_truncated",
+          "default": "tool_result_truncated",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "run_id",
+        "seq",
+        "elapsed_ms",
+        "turn",
+        "tool_use_id",
+        "tool_name",
+        "original_chars",
+        "kept_chars",
+        "result",
+        "duration_ms"
+      ],
+      "title": "ToolResultTruncated",
+      "type": "object"
+    },
+    "ToolRouted": {
+      "additionalProperties": false,
+      "description": "Identify whether a requested tool is registered and enabled.",
+      "properties": {
+        "duration_ms": {
+          "title": "Duration Ms",
+          "type": "integer"
+        },
+        "elapsed_ms": {
+          "title": "Elapsed Ms",
+          "type": "integer"
+        },
+        "kind": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ToolKind"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "known": {
+          "title": "Known",
+          "type": "boolean"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "seq": {
+          "title": "Seq",
+          "type": "integer"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        },
+        "tool_name": {
+          "title": "Tool Name",
+          "type": "string"
+        },
+        "tool_use_id": {
+          "title": "Tool Use Id",
+          "type": "string"
+        },
+        "turn": {
+          "title": "Turn",
+          "type": "integer"
+        },
+        "type": {
+          "const": "tool_routed",
+          "default": "tool_routed",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "run_id",
+        "seq",
+        "elapsed_ms",
+        "turn",
+        "tool_use_id",
+        "tool_name",
+        "known",
+        "kind",
+        "source",
+        "duration_ms"
+      ],
+      "title": "ToolRouted",
+      "type": "object"
+    },
+    "ToolSpec": {
+      "additionalProperties": false,
+      "description": "The tool description and JSON Schema offered to a model.",
+      "properties": {
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "input_schema": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Input Schema",
+          "type": "object"
+        },
+        "kind": {
+          "$ref": "#/$defs/ToolKind",
+          "default": "function"
+        },
+        "name": {
+          "pattern": "^[a-zA-Z0-9_-]{1,64}$",
+          "title": "Name",
+          "type": "string"
+        },
+        "read_only": {
+          "default": false,
+          "title": "Read Only",
+          "type": "boolean"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        }
+      },
+      "required": [
+        "name",
+        "description",
+        "input_schema",
+        "read_only",
+        "kind",
+        "source"
+      ],
+      "title": "ToolSpec",
+      "type": "object"
+    },
+    "ToolUseBlock": {
+      "additionalProperties": false,
+      "description": "A model's request to call a named tool.",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "input": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Input",
+          "type": "object"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "type": {
+          "const": "tool_use",
+          "default": "tool_use",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "id",
+        "name",
+        "input"
+      ],
+      "title": "ToolUseBlock",
+      "type": "object"
+    },
+    "ToolsConfig-Input": {
+      "additionalProperties": false,
+      "description": "Ordered tool selection and handling of unknown tool calls.",
+      "properties": {
+        "enabled": {
+          "items": {
+            "pattern": "^[a-zA-Z0-9_-]{1,64}$",
+            "type": "string"
+          },
+          "maxItems": 50,
+          "title": "Enabled",
+          "type": "array"
+        },
+        "hooks": {
+          "items": {
+            "$ref": "#/$defs/Hook-Input"
+          },
+          "maxItems": 20,
+          "title": "Hooks",
+          "type": "array"
+        },
+        "on_unknown_tool": {
+          "default": "error_result",
+          "enum": [
+            "error_result",
+            "stop"
+          ],
+          "title": "On Unknown Tool",
+          "type": "string"
+        },
+        "reuse_results": {
+          "default": false,
+          "title": "Reuse Results",
+          "type": "boolean"
+        }
+      },
+      "title": "ToolsConfig",
+      "type": "object"
+    },
+    "ToolsConfig-Output": {
+      "additionalProperties": false,
+      "description": "Ordered tool selection and handling of unknown tool calls.",
+      "properties": {
+        "enabled": {
+          "items": {
+            "pattern": "^[a-zA-Z0-9_-]{1,64}$",
+            "type": "string"
+          },
+          "maxItems": 50,
+          "title": "Enabled",
+          "type": "array"
+        },
+        "hooks": {
+          "items": {
+            "$ref": "#/$defs/Hook-Output"
+          },
+          "maxItems": 20,
+          "title": "Hooks",
+          "type": "array"
+        },
+        "on_unknown_tool": {
+          "default": "error_result",
+          "enum": [
+            "error_result",
+            "stop"
+          ],
+          "title": "On Unknown Tool",
+          "type": "string"
+        },
+        "reuse_results": {
+          "default": false,
+          "title": "Reuse Results",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "enabled",
+        "reuse_results",
+        "on_unknown_tool",
+        "hooks"
+      ],
+      "title": "ToolsConfig",
+      "type": "object"
+    },
+    "Transcript": {
+      "additionalProperties": false,
+      "description": "What speech-to-text heard in one recording.",
+      "properties": {
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "duration_ms": {
+          "maximum": 120000,
+          "minimum": 0,
+          "title": "Duration Ms",
+          "type": "integer"
+        },
+        "transcript": {
+          "maxLength": 2000,
+          "title": "Transcript",
+          "type": "string"
+        }
+      },
+      "required": [
+        "transcript",
+        "confidence",
+        "duration_ms"
+      ],
+      "title": "Transcript",
+      "type": "object"
+    },
+    "TruncationConfig-Input": {
+      "additionalProperties": false,
+      "description": "Maximum tool result prefix retained before adding an omission marker.",
+      "properties": {
+        "enabled": {
+          "default": false,
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "keep": {
+          "default": "head",
+          "enum": [
+            "head",
+            "head_and_tail"
+          ],
+          "title": "Keep",
+          "type": "string"
+        },
+        "max_result_chars": {
+          "default": 2000,
+          "maximum": 1000000,
+          "minimum": 1,
+          "title": "Max Result Chars",
+          "type": "integer"
+        }
+      },
+      "title": "TruncationConfig",
+      "type": "object"
+    },
+    "TruncationConfig-Output": {
+      "additionalProperties": false,
+      "description": "Maximum tool result prefix retained before adding an omission marker.",
+      "properties": {
+        "enabled": {
+          "default": false,
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "keep": {
+          "default": "head",
+          "enum": [
+            "head",
+            "head_and_tail"
+          ],
+          "title": "Keep",
+          "type": "string"
+        },
+        "max_result_chars": {
+          "default": 2000,
+          "maximum": 1000000,
+          "minimum": 1,
+          "title": "Max Result Chars",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "enabled",
+        "keep",
+        "max_result_chars"
+      ],
+      "title": "TruncationConfig",
+      "type": "object"
+    },
+    "Usage": {
+      "additionalProperties": false,
+      "description": "Input, output and cache token counts for model calls.",
+      "properties": {
+        "cache_creation_input_tokens": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Cache Creation Input Tokens",
+          "type": "integer"
+        },
+        "cache_read_input_tokens": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Cache Read Input Tokens",
+          "type": "integer"
+        },
+        "input_tokens": {
+          "minimum": 0,
+          "title": "Input Tokens",
+          "type": "integer"
+        },
+        "output_tokens": {
+          "minimum": 0,
+          "title": "Output Tokens",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "input_tokens",
+        "output_tokens",
+        "cache_read_input_tokens",
+        "cache_creation_input_tokens"
+      ],
+      "title": "Usage",
+      "type": "object"
+    },
+    "VoiceConfig-Input": {
+      "additionalProperties": false,
+      "description": "Confidence threshold and limits for a spoken reply.",
+      "properties": {
+        "enabled": {
+          "default": false,
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "filler": {
+          "default": "One moment while I check.",
+          "maxLength": 120,
+          "title": "Filler",
+          "type": "string"
+        },
+        "max_spoken_chars": {
+          "default": 400,
+          "maximum": 2000,
+          "minimum": 50,
+          "title": "Max Spoken Chars",
+          "type": "integer"
+        },
+        "min_confidence": {
+          "default": 0.6,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Min Confidence",
+          "type": "number"
+        }
+      },
+      "title": "VoiceConfig",
+      "type": "object"
+    },
+    "VoiceConfig-Output": {
+      "additionalProperties": false,
+      "description": "Confidence threshold and limits for a spoken reply.",
+      "properties": {
+        "enabled": {
+          "default": false,
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "filler": {
+          "default": "One moment while I check.",
+          "maxLength": 120,
+          "title": "Filler",
+          "type": "string"
+        },
+        "max_spoken_chars": {
+          "default": 400,
+          "maximum": 2000,
+          "minimum": 50,
+          "title": "Max Spoken Chars",
+          "type": "integer"
+        },
+        "min_confidence": {
+          "default": 0.6,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Min Confidence",
+          "type": "number"
+        }
+      },
+      "required": [
+        "enabled",
+        "min_confidence",
+        "max_spoken_chars",
+        "filler"
+      ],
+      "title": "VoiceConfig",
+      "type": "object"
+    },
+    "_Detector": {
+      "enum": [
+        "email",
+        "secret_key"
+      ],
+      "type": "string"
+    },
+    "_ResponseBlock": {
+      "discriminator": {
+        "mapping": {
+          "provider": "#/$defs/ProviderBlock",
+          "text": "#/$defs/TextBlock",
+          "tool_use": "#/$defs/ToolUseBlock"
+        },
+        "propertyName": "type"
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/TextBlock"
+        },
+        {
+          "$ref": "#/$defs/ToolUseBlock"
+        },
+        {
+          "$ref": "#/$defs/ProviderBlock"
+        }
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "ApiError": {
+      "$ref": "#/$defs/ApiError"
+    },
+    "Catalog": {
+      "$ref": "#/$defs/Catalog"
+    },
+    "ClientEnvelope": {
+      "$ref": "#/$defs/ClientEnvelope"
+    },
+    "DefinitionCheck": {
+      "$ref": "#/$defs/DefinitionCheck"
+    },
+    "ExportRequest": {
+      "$ref": "#/$defs/ExportRequest"
+    },
+    "ExportResponse": {
+      "$ref": "#/$defs/ExportResponse"
+    },
+    "Recording": {
+      "$ref": "#/$defs/Recording"
+    },
+    "ServerEnvelope": {
+      "$ref": "#/$defs/ServerEnvelope"
+    },
+    "Transcript": {
+      "$ref": "#/$defs/Transcript"
+    }
+  },
+  "required": [
+    "Recording",
+    "Catalog",
+    "ExportResponse",
+    "Transcript",
+    "ApiError",
+    "DefinitionCheck",
+    "ServerEnvelope",
+    "ExportRequest",
+    "ClientEnvelope"
+  ],
+  "title": "SharedTypes",
+  "type": "object"
+}

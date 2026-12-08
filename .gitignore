@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+dist/
+build/
+*.egg-info/
+
+# Node (frontend has its own .gitignore for Next.js output)
+node_modules/
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+.dev.vars
+
+# Recordings made while developing
+*.recording.json
+
+# OS and editors
+.DS_Store
+.idea/
+.vscode/
